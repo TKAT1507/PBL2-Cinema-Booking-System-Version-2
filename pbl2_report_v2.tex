@@ -1,0 +1,1470 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== CÁC GÓI CƠ BẢN VÀ TIẾNG VIỆT ====================
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper, left=3.5cm, right=2.0cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float} % Định vị chính xác [H] cho hình và bảng
+\usepackage[font=small,labelfont=bf,skip=8pt]{caption}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,shapes.multipart,arrows,arrows.meta,positioning,calc,backgrounds,fit}
+\usepackage{hyperref} % nạp sau cùng
+
+% Định dạng mã nguồn inline (viết dấu _ trực tiếp, KHÔNG viết \_)
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+
+% Tiêu đề Mục lục / Danh mục hình / Danh mục bảng (canh giữa, không bị lặp)
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}%
+}
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% Tiền tố "Hình" và "Bảng" trong danh mục
+\renewcommand{\cftfigpresnum}{Hình }
+\renewcommand{\cfttabpresnum}{Bảng }
+\setlength{\cftfignumwidth}{2.2cm}
+\setlength{\cfttabnumwidth}{2.2cm}
+
+% Cấu hình hiển thị mã nguồn C++
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+\definecolor{keywordblue}{rgb}{0.0,0.2,0.8}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{keywordblue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=6pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{black!20}
+}
+\lstdefinestyle{plain}{
+    style=mystyle,
+    numbers=none,
+    keywordstyle=,
+    commentstyle=
+}
+\lstset{style=mystyle}
+
+% Dãn dòng 1.3 và thụt lề đầu dòng 1cm
+\setstretch{1.3}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+
+% ==================== HEADER / FOOTER ====================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\setlength{\headheight}{15pt}
+
+\fancyhead[L]{\textbf{PBL2: DỰ ÁN CƠ SỞ LẬP TRÌNH}}
+\fancyfoot[L]{Sinh viên: Trần Kiêm Anh Tài - Nguyễn Thị Tuyết Nhi}
+\fancyfoot[R]{Trang \thepage}
+
+% ==================== ĐỊNH DẠNG TIÊU ĐỀ MỤC ====================
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% ==================== BẮT ĐẦU TÀI LIỆU ====================
+\begin{document}
+
+% -------------------- TRANG BÌA --------------------
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2pt]
+            ($(current page.north west) + (3cm,-1.5cm)$)
+            rectangle
+            ($(current page.south east) + (-1.5cm,1.5cm)$);
+        \draw[line width=0.6pt]
+            ($(current page.north west) + (3.15cm,-1.65cm)$)
+            rectangle
+            ($(current page.south east) + (-1.65cm,1.65cm)$);
+    \end{tikzpicture}
+
+    \begin{center}
+        \textbf{\large ĐẠI HỌC ĐÀ NẴNG}\\[0.2cm]
+        \textbf{\large TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\[0.2cm]
+        \textbf{\large KHOA CÔNG NGHỆ THÔNG TIN}\\[1.5cm]
+
+        \includegraphics[width=0.2\textwidth]{Picture/CNTT.jpeg}\\[2cm]
+
+        {\textbf{\Huge PBL2: DỰ ÁN CƠ SỞ LẬP TRÌNH}}\\[1cm]
+        {\textbf{\Large Đề tài: HỆ THỐNG ĐẶT VÉ XEM PHIM}}\\[1cm]
+
+        \begin{flushleft}
+        \hspace*{1cm}
+        \begin{tabular}{ll}
+            \multicolumn{2}{l}{\textbf{SINH VIÊN THỰC HIỆN:}}\\[0.2cm]
+            \textbf{Trần Kiêm Anh Tài} & \textbf{LỚP: 25T\_KHDL}\\
+            \textbf{Nguyễn Thị Tuyết Nhi} & \textbf{LỚP: 25T\_DT3}\\[0.3cm]
+            \multicolumn{2}{l}{\textbf{GIẢNG VIÊN HƯỚNG DẪN: GVC.ThS. Trần Hồ Thủy Tiên}}
+        \end{tabular}
+        \end{flushleft}
+
+        \vfill
+        {\textbf{\large Đà Nẵng, 12/2026}}
+    \end{center}
+\end{titlepage}
+
+% -------------------- LỜI MỞ ĐẦU --------------------
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{3}
+
+\begin{center}
+    \textbf{\Large LỜI MỞ ĐẦU}
+\end{center}
+\vspace{0.5cm}
+
+Trong bối cảnh chuyển đổi số, việc ứng dụng phần mềm vào quản lý vận hành dịch vụ giải trí giúp tối ưu hóa nguồn lực và nâng cao trải nghiệm người dùng. Tại các rạp chiếu phim, quy trình phục vụ nhiều lượt khách mỗi ngày với hàng chục suất chiếu tại nhiều phòng chiếu đòi hỏi một hệ thống phần mềm xử lý nhanh và chính xác, từ khâu xếp lịch chiếu, quản lý phòng chiếu, cập nhật sơ đồ ghế ngồi đến duyệt vé và báo cáo doanh thu. Phương thức bán vé thủ công dễ gây ra hiện tượng đặt trùng ghế (\textit{double booking}), sai sót số liệu và khó kiểm soát minh bạch.
+
+Nhận thức được điều đó, trong khuôn khổ học phần PBL2: Dự án Cơ sở Lập trình tại Khoa Công nghệ Thông tin – Trường Đại học Bách Khoa, Đại học Đà Nẵng, nhóm chúng em đã nghiên cứu và phát triển đề tài: ``Xây dựng Hệ thống Đặt vé Xem phim (Cinema Booking System)''.
+
+Mục tiêu cốt lõi của đề tài là vận dụng các kiến thức nền tảng từ hai môn học Lập trình hướng đối tượng (OOP) và Cấu trúc dữ liệu và giải thuật. Nhóm giải quyết bài toán bằng ngôn ngữ C++17, hạn chế tối đa việc sử dụng các container có sẵn của STL (như \code{std::vector}, \code{std::map}). Thay vào đó, nhóm tự thiết kế và cài đặt các cấu trúc dữ liệu: Mảng động tự co giãn (\code{DynamicArray<T>}) tuân thủ quy tắc Rule of Five, Bảng băm nối chuỗi (\code{HashTable<K,V>}) với hàm băm DJB2, và Ma trận trạng thái ghế hai chiều (\code{SeatMap}). Dữ liệu được lưu trữ bền vững thông qua hệ thống tệp văn bản (\code{.txt}). Hệ thống được xây dựng với giao diện đồ họa (GUI) bằng Qt6 Framework, giúp người dùng thao tác trực quan bằng chuột.
+
+Nhóm chúng em xin bày tỏ lòng biết ơn chân thành tới quý Thầy, Cô giáo trong Khoa Công nghệ Thông tin, đặc biệt là Giảng viên hướng dẫn đã tận tình định hướng và hỗ trợ nhóm trong suốt quá trình thực hiện đồ án. Mặc dù đã nỗ lực hoàn thiện đề tài, sản phẩm khó tránh khỏi những thiếu sót. Nhóm rất mong nhận được những ý kiến đóng góp quý báu từ quý Thầy, Cô.
+
+\newpage
+
+% -------------------- MỤC LỤC --------------------
+\tableofcontents
+\thispagestyle{fancy}
+\newpage
+
+% -------------------- DANH MỤC HÌNH VẼ & BẢNG BIỂU --------------------
+\listoffigures
+\thispagestyle{fancy}
+\vspace{1cm}
+\listoftables
+\thispagestyle{fancy}
+\clearpage
+
+% ==================== MỤC 1 ====================
+\section{GIỚI THIỆU ĐỀ TÀI}
+
+\subsection{Lý do chọn đề tài}
+Nhu cầu xem phim chiếu rạp, đặc biệt ở thanh thiếu niên và sinh viên, ngày càng trở thành một phần quen thuộc trong đời sống văn hóa. Tại các cụm rạp, mỗi ngày diễn ra nhiều suất chiếu phục vụ lượng lớn khách hàng, đòi hỏi quy trình bán vé và vận hành phải chính xác và ổn định.
+
+Thực tế quản lý rạp chiếu phim đặt ra nhiều bài toán nghiệp vụ:
+\begin{itemize}
+    \item \textbf{Tranh chấp chỗ ngồi (Double Booking):} Nếu không có cơ chế quản lý trạng thái ghế chặt chẽ, một vị trí ghế có thể bị bán cho hai khách hàng khác nhau, ảnh hưởng đến uy tín của rạp.
+    \item \textbf{Xếp lịch chiếu và xung đột phòng chiếu:} Một rạp có nhiều phòng chiếu với quy mô khác nhau. Việc bố trí suất chiếu phải tính đến thời lượng phim và thời gian dọn dẹp phòng giữa hai suất liên tiếp để tránh trùng lịch.
+    \item \textbf{Chính sách giá vé và dịch vụ đi kèm:} Giá vé thay đổi theo loại ghế (thường hay VIP), ngày xem (ngày thường hay cuối tuần), khung giờ chiếu (suất sớm, suất thường, suất khuya) và các combo bắp nước.
+    \item \textbf{Kiểm soát vé vào cửa:} Quản lý vòng đời của vé: từ lúc khách đặt (\code{PENDING}), thu ngân duyệt thanh toán (\code{VALID}), soát vé vào rạp (\code{USED}) đến khi đơn bị hủy (\code{CANCELLED}).
+\end{itemize}
+
+Xuất phát từ các yêu cầu trên, đề tài \textbf{``Hệ thống Đặt vé Xem phim (Cinema Booking System)''} giúp sinh viên tiếp cận bài toán nghiệp vụ thực tế, đồng thời rèn luyện tư duy phân tích thiết kế hướng đối tượng, làm chủ các cấu trúc dữ liệu nền tảng và kỹ thuật quản lý bộ nhớ trong C++.
+
+\subsection{Mục tiêu của đề tài}
+\begin{itemize}
+    \item \textbf{Mục tiêu về Lập trình hướng đối tượng (OOP):}
+    \begin{itemize}
+        \item Vận dụng 4 đặc trưng cơ bản: Đóng gói (Encapsulation), Kế thừa (Inheritance), Đa hình (Polymorphism) và Trừu tượng (Abstraction).
+        \item Thiết kế kiến trúc phân tầng rõ ràng: Tầng thực thể (Models), Tầng nghiệp vụ (Managers), Tầng tiện ích (Utils) và Tầng giao diện người dùng (UI).
+    \end{itemize}
+    \item \textbf{Mục tiêu về Cấu trúc dữ liệu và Giải thuật:}
+    \begin{itemize}
+        \item Không sử dụng các container của STL (\code{std::vector}, \code{std::list}, \code{std::map}, \code{std::unordered_map}) để lưu trữ dữ liệu nghiệp vụ.
+        \item Tự xây dựng mảng động dạng mẫu (\code{DynamicArray<T>}) tuân thủ quy tắc \textit{Rule of Five} và ngữ nghĩa di chuyển (\textit{Move Semantics}).
+        \item Tự xây dựng bảng băm giải quyết đụng độ bằng danh sách liên kết (\code{HashTable<K,V>}) với hàm băm DJB2 và cơ chế tái băm (\textit{Rehashing}).
+        \item Cài đặt ma trận trạng thái ghế hai chiều (\code{SeatMap}) bằng con trỏ cấp hai.
+        \item Hiện thực các thuật toán: đồng dư Zeller để xác định thứ trong tuần phục vụ tính giá vé, kiểm tra giao nhau giữa hai khoảng thời gian để ngăn xung đột lịch chiếu, và sinh mã tự động tăng dần.
+    \end{itemize}
+    \item \textbf{Mục tiêu về Lưu trữ dữ liệu và Giao diện:}
+    \begin{itemize}
+        \item Dữ liệu được đọc/ghi bền vững qua các tệp văn bản (\code{.txt}) với định dạng phân tách bằng ký tự \code{|}.
+        \item Xây dựng giao diện đồ họa người dùng bằng \textbf{Qt6 Widgets}, trực quan và dễ thao tác.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Phạm vi và đối tượng nghiên cứu}
+\begin{itemize}
+    \item \textbf{Đối tượng nghiên cứu:} Mô hình nghiệp vụ rạp chiếu phim; cấu trúc dữ liệu bảng băm, mảng động, quản lý bộ nhớ động và phân tích độ phức tạp thuật toán; lập trình C++17 và cơ chế Signal/Slot của Qt6.
+    \item \textbf{Phạm vi hệ thống:} Ứng dụng Desktop chạy độc lập (Windows, macOS, Linux), phục vụ 3 nhóm người dùng: Khách hàng (Customer), Thu ngân (Cashier) và Quản trị viên (Admin).
+\end{itemize}
+
+\subsection{Ý nghĩa thực tiễn}
+\begin{enumerate}
+    \item \textbf{Về mặt đào tạo:} Giúp sinh viên hiểu nguyên lý hoạt động bên dưới của các cấu trúc dữ liệu, cách cấp phát và thu hồi vùng nhớ trên Heap, từ đó tránh lỗi rò rỉ bộ nhớ (\textit{memory leak}) hoặc con trỏ treo (\textit{dangling pointer}).
+    \item \textbf{Về mặt ứng dụng:} Mô phỏng một quy trình khép kín của rạp chiếu phim: lên lịch chiếu, đặt vé, duyệt vé, soát vé và thống kê doanh thu.
+\end{enumerate}
+
+\clearpage
+
+% ==================== MỤC 2 ====================
+\section{PHÂN TÍCH CHỨC NĂNG HỆ THỐNG}
+
+\subsection{Yêu cầu nghiệp vụ và các tác nhân hệ thống}
+Hệ thống có 3 tác nhân chính:
+\begin{itemize}
+    \item \textbf{Khách hàng (Customer):} Tra cứu phim, chọn suất chiếu, đặt ghế, chọn combo bắp nước và xem lại các vé đã đặt.
+    \item \textbf{Thu ngân (Cashier):} Bán vé trực tiếp tại quầy, duyệt các đơn đặt vé của khách (\code{PENDING} sang \code{VALID}) và soát vé cho khách vào phòng chiếu (\code{VALID} sang \code{USED}).
+    \item \textbf{Quản trị viên (Admin):} Quản lý phim, phòng chiếu, suất chiếu, combo và theo dõi doanh thu qua màn hình thống kê.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  actor/.style={draw,rounded corners=2pt,fill=blue!6,minimum width=2.3cm,minimum height=0.9cm,font=\small\bfseries,align=center},
+  uc/.style={draw,ellipse,fill=yellow!12,font=\scriptsize,align=center,minimum width=3.6cm,minimum height=0.75cm,inner sep=1pt},
+  sys/.style={draw,dashed,rounded corners=4pt,gray}]
+  \node[actor] (kh) at (-5.8,4.0) {Khách hàng};
+  \node[actor] (tn) at (-5.8,-0.4) {Thu ngân};
+  \node[actor] (ad) at (-5.8,-4.35) {Quản trị viên};
+  \node[uc] (u1) at (0,5.8) {Xem \& tìm phim};
+  \node[uc] (u2) at (0,4.9) {Chọn suất, ghế, combo};
+  \node[uc] (u3) at (0,4.0) {Đặt vé (PENDING)};
+  \node[uc] (u4) at (0,3.1) {Xem vé của tôi};
+  \node[uc] (u12) at (0,2.2) {Đăng ký tài khoản};
+  \node[uc] (u5) at (0,0.5) {Bán vé tại quầy (VALID)};
+  \node[uc] (u6) at (0,-0.4) {Duyệt / hủy đơn PENDING};
+  \node[uc] (u7) at (0,-1.3) {Soát vé (USED)};
+  \node[uc] (u8) at (0,-3.0) {Quản lý phim, phòng};
+  \node[uc] (u9) at (0,-3.9) {Quản lý suất chiếu};
+  \node[uc] (u10) at (0,-4.8) {Quản lý combo};
+  \node[uc] (u11) at (0,-5.7) {Thống kê doanh thu};
+  \node[uc] (u0) at (5.3,-0.4) {Đăng nhập / Đăng xuất\\Đổi mật khẩu};
+
+  \begin{scope}[on background layer]
+    \node[sys,fit=(u1)(u11)(u0)(u12),inner sep=10pt] {};
+  \end{scope}
+
+  \foreach \u in {u1,u2,u3,u4,u12}{\draw (kh) -- (\u);}
+  \foreach \u in {u5,u6,u7}{\draw (tn) -- (\u);}
+  \foreach \u in {u8,u9,u10,u11}{\draw (ad) -- (\u);}
+
+  \draw[dashed,->,gray,rounded corners=8pt] (kh.south) |- (2.9,1.35) -- (u0.north west);
+  \draw[dashed,->,gray,rounded corners=8pt] (tn.north) |- (2.6,1.15) -- (u0.west);
+  \draw[dashed,->,gray,rounded corners=8pt] (ad.north) |- (2.8,-2.15) -- (u0.south west);
+\end{tikzpicture}}
+\caption{Biểu đồ ca sử dụng tổng quát của hệ thống}\label{fig:usecase}
+\end{figure}
+
+\subsection{Phân hệ Khách hàng (Customer Module)}
+Sau khi đăng nhập, khách hàng được chuyển tới \code{CustomerDashboard}. Giao diện gồm thanh điều hướng bên trái (\textit{Danh Sách Phim}, \textit{Vé Của Tôi}, \textit{Đổi Mật Khẩu}, \textit{Đăng Xuất}) và vùng nội dung là một \code{QStackedWidget} chứa bảy màn hình nối tiếp nhau theo luồng đặt vé (Hình~\ref{fig:luongdatve}).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,fill=blue!6,minimum width=2.45cm,minimum height=1.0cm,font=\scriptsize,align=center},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+  \node[box] (a) at (0,0) {\code{MovieList}\\Danh sách phim};
+  \node[box] (b) at (3.3,0) {\code{MovieDetail}\\Chi tiết phim};
+  \node[box] (c) at (6.6,0) {\code{ShowtimeList}\\Chọn suất chiếu};
+  \node[box] (d) at (9.9,0) {\code{SeatSelection}\\Chọn ghế};
+  \node[box] (e) at (9.9,-2.2) {\code{ComboSelection}\\Chọn combo};
+  \node[box] (f) at (6.6,-2.2) {\code{BookingConfirm}\\Xác nhận đơn};
+  \node[box,fill=green!10] (g) at (3.3,-2.2) {\code{MyTickets}\\Vé của tôi};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g);
+  \node[font=\scriptsize\color{red!60!black},align=center] at (4.95,1.05) {kiểm tra độ tuổi\\(2 vị trí)};
+  \draw[red!60!black,->] (4.95,0.72)--(4.95,0.18);
+\end{tikzpicture}}
+\caption{Luồng màn hình trong phân hệ khách hàng}\label{fig:luongdatve}
+\end{figure}
+
+\textbf{Ràng buộc độ tuổi.} Mỗi phim có trường \code{doTuoi} (0, 13, 16, 18). Nếu tuổi của tài khoản nhỏ hơn \code{doTuoi} của phim, hệ thống hiển thị hộp thoại cảnh báo và không cho đi tiếp. Việc kiểm tra được thực hiện ở hai điểm: khi bấm \textit{Đặt vé} ở màn hình chi tiết phim và khi chọn một suất chiếu trong danh sách suất.
+
+\textbf{Các chức năng chi tiết của phân hệ Khách hàng:}
+\begin{enumerate}
+    \item \textbf{Đăng ký và Đăng nhập:} Khách hàng tạo tài khoản mới bằng tên tài khoản, mật khẩu (nhập hai lần để xác nhận), số điện thoại và độ tuổi. Hệ thống kiểm tra tên tài khoản không trùng, mật khẩu tối thiểu 6 ký tự và số điện thoại dài 10--11 chữ số.
+    \item \textbf{Xem danh sách phim và Tìm kiếm:} Hiển thị các phim đang chiếu dưới dạng lưới thẻ có poster; hỗ trợ tìm theo tên phim hoặc thể loại. Mỗi phim hiển thị nhãn độ tuổi (P, C13, C16, C18) và thời lượng.
+    \item \textbf{Xem chi tiết phim và Chọn suất chiếu:} Hiển thị mô tả ngắn và nội dung chi tiết của phim; sau đó liệt kê các suất chiếu theo ngày, kèm phòng chiếu và số ghế trống.
+    \item \textbf{Chọn ghế (Seat Selection):} Hiển thị sơ đồ ghế của phòng chiếu với các trạng thái: ghế thường trống, ghế thường đã đặt, ghế VIP trống, ghế VIP đã đặt và ghế đang chọn.
+    \item \textbf{Chọn combo (Combo Selection):} Cho phép thêm các gói bắp nước với số lượng tùy chọn, hoặc bỏ qua bước này.
+    \item \textbf{Xác nhận đơn (Booking Confirmation):} Hiển thị thông tin suất chiếu, danh sách ghế kèm đơn giá, combo và tổng tiền. Khi xác nhận, hệ thống sinh một mã đơn (\code{maCumVe}, ví dụ \code{ORD004}) dùng chung cho tất cả vé trong đơn và lưu các vé ở trạng thái \code{PENDING}.
+    \item \textbf{Vé của tôi (My Tickets):} Xem lại mã vé, mã đơn, tên phim, suất chiếu, ghế, giá tiền và trạng thái; hỗ trợ tìm theo mã vé hoặc mã đơn.
+\end{enumerate}
+
+\subsection{Phân hệ Thu ngân (Cashier Module)}
+\begin{enumerate}
+    \item \textbf{Bán vé tại quầy (Direct Sale):} Quy trình 6 bước: chọn phim, chọn suất chiếu, chọn ghế, chọn combo, xác nhận thanh toán và hoàn tất. Khác với đặt vé của khách, vé bán tại quầy được chuyển ngay sang trạng thái \code{VALID}.
+    \item \textbf{Duyệt đơn vé (Ticket Approval):} Hiển thị danh sách các đơn \code{PENDING}, có thể tìm theo mã đơn hoặc mã khách hàng. Khi thu ngân bấm \textit{Duyệt Đơn}, toàn bộ vé trong đơn chuyển sang \code{VALID}. Khi bấm \textit{Hủy Đơn}, các vé chuyển sang \code{CANCELLED} và các ghế tương ứng được trả lại trạng thái trống trên \code{SeatMap}.
+    \item \textbf{Kiểm tra và Soát vé (Ticket Check-in):} Thu ngân nhập mã vé (\code{maVe}) để xem thông tin chi tiết và trạng thái. Chỉ khi vé ở trạng thái \code{VALID}, nút \textit{Xác Nhận Sử Dụng Vé} mới được bật; sau khi xác nhận, vé chuyển sang \code{USED}. Vé đang chờ duyệt, đã sử dụng hoặc đã hủy đều không thể check-in.
+\end{enumerate}
+
+\subsection{Phân hệ Quản trị viên (Admin Module)}
+\begin{enumerate}
+    \item \textbf{Quản lý phim:} Thêm phim mới (tên, thể loại, thời lượng, giới hạn tuổi, mô tả ngắn, nội dung chi tiết, ảnh poster), sửa thông tin hoặc ngừng chiếu phim.
+    \item \textbf{Quản lý phòng chiếu:} Thêm phòng mới, thiết lập số hàng và số cột ghế, sửa thông tin hoặc ngừng hoạt động phòng.
+    \item \textbf{Quản lý suất chiếu:} Tạo suất chiếu bằng cách chọn phim, phòng, ngày và giờ chiếu. Hệ thống gọi hàm \code{hasTimeConflict} để kiểm tra trùng lịch; nếu hợp lệ, một \code{SeatMap} mới được khởi tạo và gắn với mã suất chiếu.
+    \item \textbf{Quản lý combo:} Thêm combo mới, cập nhật giá, mô tả hoặc ngừng bán.
+    \item \textbf{Thống kê doanh thu:} Hiển thị tổng doanh thu, tổng số vé đã bán, doanh thu theo một ngày được chọn và doanh thu theo từng phim.
+\end{enumerate}
+
+\subsection{Đặc tả luồng xử lý nghiệp vụ chính}
+Quy trình từ lúc khách đặt vé đến lúc soát vé vào rạp được mô tả trong Hình~\ref{fig:booking_workflow}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    node distance=0.8cm and 1.2cm,
+    startstop/.style={rectangle, rounded corners=10pt, minimum width=2.8cm, minimum height=0.75cm, text centered, draw=blue!80!black, fill=blue!12, thick, font=\bfseries\small},
+    process/.style={rectangle, rounded corners=5pt, minimum width=6.2cm, minimum height=0.9cm, text centered, draw=teal!80!black, fill=teal!10, thick, text width=6.0cm},
+    decision/.style={diamond, aspect=2.2, minimum width=4.0cm, minimum height=1.0cm, text centered, draw=orange!90!black, fill=orange!15, thick, text width=3.2cm, font=\footnotesize\bfseries, inner sep=2pt},
+    cancelbox/.style={rectangle, rounded corners=5pt, minimum width=4.5cm, minimum height=0.9cm, text centered, draw=red!80!black, fill=red!10, thick, text width=4.2cm},
+    arrow/.style={-latex', thick, draw=gray!80!black}
+]
+    \node [startstop] (start) {Bắt đầu};
+    \node [process, below=of start] (step1) {1. Khách hàng chọn Phim \& Suất chiếu};
+    \node [process, below=of step1] (step2) {2. Tải \texttt{SeatMap}, chọn Ghế ngồi \& Combo};
+    \node [process, below=of step2] (step3) {3. Xác nhận: Khóa ghế \& Tạo vé \texttt{PENDING}};
+    \node [decision, below=of step3] (dec1) {Khách thanh toán\\tại quầy rạp?};
+    \node [cancelbox, right=of dec1] (cancel) {Thu ngân hủy đơn: Giải phóng ghế \& Vé \texttt{CANCELLED}};
+    \node [process, below=of dec1] (step4) {4. Thu ngân duyệt đơn: Vé \texttt{VALID}};
+    \node [process, below=of step4] (step5) {5. Soát vé tại cửa phòng chiếu: Vé \texttt{USED}};
+    \node [startstop, below=of step5] (end) {Kết thúc};
+
+    \draw [arrow] (start) -- (step1);
+    \draw [arrow] (step1) -- (step2);
+    \draw [arrow] (step2) -- (step3);
+    \draw [arrow] (step3) -- (dec1);
+    \draw [arrow] (dec1.east) -- node [above, font=\footnotesize\bfseries, text=red!80!black] {Không} (cancel.west);
+    \draw [arrow] (dec1.south) -- node [left, font=\footnotesize\bfseries, text=teal!80!black] {Có} (step4.north);
+    \draw [arrow] (step4) -- (step5);
+    \draw [arrow] (step5) -- (end);
+    \draw [arrow] (cancel.south) |- (end.east);
+\end{tikzpicture}
+\caption{Lược đồ quy trình nghiệp vụ đặt vé, duyệt vé và soát vé}
+\label{fig:booking_workflow}
+\end{figure}
+
+\subsection{Các quy tắc nghiệp vụ}
+
+\subsubsection{Chính sách giá vé}
+Giá một vé được tính từ giá cơ bản cộng hoặc trừ các khoản điều chỉnh theo loại ghế, ngày chiếu và giờ chiếu (Bảng~\ref{tab:gia}). Giá thấp nhất là 55.000 VND (ghế thường, ngày thường, suất trước 12 giờ) và cao nhất là 120.000 VND (ghế VIP, cuối tuần, suất từ 22 giờ).
+
+\begin{table}[H]
+\centering
+\caption{Các thành phần của giá vé (lớp \code{PriceCalculator})}
+\label{tab:gia}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Điều kiện áp dụng} & \textbf{Số tiền (VND)}\\
+\midrule
+Giá cơ bản \code{BASE_PRICE} & Mọi vé & 65.000\\
+Phụ thu VIP \code{VIP_SURCHARGE} & Ghế VIP & $+30.000$\\
+Phụ thu cuối tuần \code{WEEKEND_SURCHARGE} & Thứ Bảy, Chủ Nhật & $+15.000$\\
+Ưu đãi suất sớm \code{EARLY_BIRD_DISCOUNT} & Giờ chiếu $< 12{:}00$ & $-10.000$\\
+Phụ thu suất khuya \code{LATE_NIGHT_SURCHARGE} & Giờ chiếu $\geq 22{:}00$ & $+10.000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi khách mua kèm combo, tiền combo được chia đều cho các vé trong cùng đơn và cộng vào giá của từng vé (\code{giaVe}). Vì vậy, tổng \code{giaVe} của một đơn bằng tổng tiền ghế cộng tiền combo, giúp việc thống kê doanh thu chỉ cần cộng \code{giaVe}.
+
+\subsubsection{Vòng đời của vé}
+Mỗi vé có bốn trạng thái. Vé khách đặt bắt đầu ở \code{PENDING}; vé bán tại quầy bắt đầu ở \code{VALID}. Việc duyệt và hủy được thực hiện theo \textit{đơn} (gom các vé có cùng \code{maCumVe}), còn soát vé thực hiện theo từng vé (Hình~\ref{fig:trangthai}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=Stealth,
+    state/.style={rectangle, rounded corners=6pt, draw=black, line width=0.8pt, minimum width=2.5cm, minimum height=0.85cm, font=\small\bfseries, align=center},
+    arrow/.style={->, line width=0.9pt},
+    lbl/.style={font=\scriptsize, align=center, fill=white, inner sep=3pt},
+    codelbl/.style={lbl, font=\scriptsize\ttfamily}
+]
+\node[state, fill=blue!8] (pending) at (0,0) {PENDING};
+\node[state, fill=green!12] (valid) at (4.5,0) {VALID};
+\node[state, fill=gray!18] (used) at (9,0) {USED};
+\node[state, fill=red!10] (cancelled) at (0,-2.5) {CANCELLED};
+
+\node[circle, fill=black, inner sep=2.5pt] (start) at (-2.2,0) {};
+\draw[arrow] (start) -- (pending.west);
+\node[lbl] at (-2.4,0.6) {Khách xác\\nhận đặt};
+
+\draw[arrow] (pending.east) -- (valid.west);
+\node[codelbl] at (2.25,0.38) {approveOrder};
+
+\draw[arrow] (valid.east) -- (used.west);
+\node[codelbl] at (6.75,0.38) {markUsed};
+
+\draw[arrow] (pending.south) -- (cancelled.north);
+\node[lbl, right] at (0.25,-1.25) {\texttt{cancelOrder}\\(trả ghế)};
+
+\node[lbl] (counter) at (4.5,1.75) {Thu ngân bán tại quầy};
+\draw[arrow, dashed] (counter.south) -- (valid.north);
+\end{tikzpicture}
+\caption{Sơ đồ trạng thái của vé}
+\label{fig:trangthai}
+\end{figure}
+
+\subsubsection{Quy tắc về ghế}
+Mỗi suất chiếu có một sơ đồ ghế riêng. Mặc định, hai hàng cuối của phòng là ghế VIP, các hàng còn lại là ghế thường. Ghế bị khóa ngay khi đơn được tạo (kể cả khi đơn còn \code{PENDING}), nhờ vậy hai khách không thể đặt cùng một ghế. Ghế chỉ được trả lại khi đơn \code{PENDING} bị hủy.
+
+\subsubsection{Xóa mềm}
+Phim, phòng chiếu, suất chiếu và combo không bị xóa khỏi tệp mà chỉ đặt \code{trangThai} = 0. Cách làm này giữ nguyên các vé cũ đã tham chiếu tới chúng (vé lưu mã suất chiếu, suất chiếu lưu mã phim, \ldots), nên báo cáo doanh thu quá khứ vẫn tra cứu được.
+
+\subsection{Hệ thống tệp tin lưu trữ dữ liệu (.txt)}
+Hệ thống sử dụng các tệp văn bản, mỗi dòng là một bản ghi, các trường phân cách bởi ký tự \code{|}. Bảng~\ref{tab:file_format} mô tả cấu trúc các tệp trong thư mục \code{data/}.
+
+\begin{table}[H]
+\centering
+\caption{Quy cách cấu trúc các tệp tin lưu trữ dữ liệu}
+\label{tab:file_format}
+\footnotesize
+\begin{tabularx}{\textwidth}{p{2.4cm}p{4.4cm}X}
+\toprule
+\textbf{Tên tệp tin} & \textbf{Định dạng các trường} & \textbf{Ý nghĩa dữ liệu} \\
+\midrule
+\texttt{customers.txt} & \texttt{taiKhoan|matKhau|soDT|} \newline \texttt{tuoi|vaiTro|maKhachHang} & Tài khoản khách hàng và mã khách hàng (\texttt{KH001}, \texttt{KH002}, \ldots). \\
+\midrule
+\texttt{cashiers.txt} & \texttt{taiKhoan|matKhau|soDT|} \newline \texttt{tuoi|vaiTro|maNhanVien|} \newline \texttt{tenNhanVien} & Tài khoản thu ngân, mã nhân viên (\texttt{NV001}) và họ tên. \\
+\midrule
+\texttt{admins.txt} & \texttt{taiKhoan|matKhau|soDT|} \newline \texttt{tuoi|vaiTro|maQuanLy|} \newline \texttt{tenQuanLy} & Tài khoản quản trị viên, mã quản lý (\texttt{QL001}) và họ tên. \\
+\midrule
+\texttt{movies.txt} & \texttt{maPhim|tenPhim|theLoai|} \newline \texttt{thoiLuong|doTuoi|moTaNgan|} \newline \texttt{noiDung|posterPath|trangThai} & Danh mục phim: thời lượng (phút), giới hạn tuổi (0, 13, 16, 18), mô tả, đường dẫn poster và cờ đang chiếu (\texttt{1}) hay ngừng (\texttt{0}). \\
+\midrule
+\texttt{rooms.txt} & \texttt{maPhong|tenPhong|soHang|} \newline \texttt{soCot|trangThai} & Danh mục phòng chiếu, kích thước ma trận ghế và cờ hoạt động. \\
+\midrule
+\texttt{showtimes.txt} & \texttt{maSuatChieu|maPhong|} \newline \texttt{maPhim|ngayChieu|} \newline \texttt{gioChieu|trangThai} & Lịch chiếu: ngày chiếu (\texttt{DD/MM/YYYY}), giờ bắt đầu (\texttt{HH:MM}) và cờ hoạt động. \\
+\midrule
+\texttt{seatmaps.txt} & \texttt{maSuatChieu|soHang|} \newline \texttt{soCot|chuoiTrangThaiGhe} & Trạng thái toàn bộ ghế của suất chiếu dưới dạng chuỗi các số nguyên ($0, 1, 2, 3$) phân cách bởi dấu phẩy. \\
+\midrule
+\texttt{tickets.txt} & \texttt{maVe|maSuatChieu|maKH|} \newline \texttt{maNV|hang|cot|giaVe|} \newline \texttt{combo|ngayMua|trangThai|} \newline \texttt{maCumVe} & Chi tiết từng vé: tọa độ ghế, giá vé, combo, ngày mua, trạng thái (\texttt{PENDING}, \texttt{VALID}, \texttt{USED}, \texttt{CANCELLED}) và mã đơn. \\
+\midrule
+\texttt{combos.txt} & \texttt{maCombo|tenCombo|chiTiet|} \newline \texttt{giaTien|trangThai} & Danh mục combo bắp nước và đơn giá. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+
+% ==================== MỤC 3 ====================
+\section{THIẾT KẾ CẤU TRÚC DỮ LIỆU}
+
+\subsection{Phát biểu bài toán}
+\subsubsection{Phát biểu tổng quát}
+Cho tập phim $M$, tập phòng chiếu $R$ (mỗi phòng $r$ có $h_r$ hàng và $w_r$ cột ghế), tập suất chiếu $S$ (mỗi suất $s$ gắn với một phim, một phòng, một ngày và một giờ bắt đầu), tập combo $B$ và tập tài khoản $U$. Hệ thống cần cho phép:
+\begin{enumerate}
+  \item Xác thực người dùng và phân quyền theo vai trò;
+  \item Đặt vé: với mỗi suất $s$ và mỗi ghế $(i,j)$ với $0\le i<h_r$, $0\le j<w_r$, tại mọi thời điểm ghế ở một trong bốn trạng thái \{thường trống, thường đã đặt, VIP trống, VIP đã đặt\}, và \textbf{một ghế đã đặt thì không thể được đặt lần nữa} cho tới khi đơn tương ứng bị hủy;
+  \item Tính giá vé theo loại ghế, ngày và giờ chiếu; tính tổng tiền đơn gồm cả combo;
+  \item Thêm suất chiếu mới sao cho \textbf{không có hai suất chồng lấn thời gian trong cùng một phòng và cùng một ngày};
+  \item Quản lý vòng đời vé \code{PENDING} $\rightarrow$ \code{VALID} $\rightarrow$ \code{USED}, hoặc \code{PENDING} $\rightarrow$ \code{CANCELLED};
+  \item Thống kê doanh thu theo tổng, theo ngày và theo phim;
+  \item Lưu và nạp lại toàn bộ dữ liệu từ các tệp văn bản.
+\end{enumerate}
+
+\subsubsection{Mô tả đầu vào (Input)}
+\begin{enumerate}
+    \item \textbf{Dữ liệu đọc từ tệp khi khởi động:} Mỗi dòng được tách theo ký tự \code{|} để dựng lại đối tượng. Ví dụ (đã lược bỏ dấu tiếng Việt và rút gọn nội dung để hiển thị):
+    \begin{lstlisting}[style=plain]
+MV001|Avengers: Endgame|Hanh Dong, Vien Tuong|181|13|Tran chien vi dai nhat...|Sau cu bung tay tan khoc cua Thanos...|posters/avengers.jpg|1
+RM001|Phong 1|8|10|1
+ST001|RM001|MV001|02/11/2026|09:00|1
+CB001|Combo 1 - Bap Nuoc Tieu Chuan|1 Bap rang bo ngot (vua) + 1 Nuoc ngot co gas (vua)|55000|1
+    \end{lstlisting}
+    \item \textbf{Dữ liệu do người dùng nhập trên giao diện:}
+    \begin{itemize}
+        \item Tên tài khoản, mật khẩu, số điện thoại, từ khóa tìm kiếm.
+        \item Vị trí ghế được chọn bằng chuột trên sơ đồ ghế.
+        \item Số lượng từng combo.
+        \item Mã vé hoặc mã đơn khi duyệt và soát vé.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Mô tả đầu ra (Output)}
+\begin{enumerate}
+    \item \textbf{Kết quả hiển thị trên giao diện Qt6:}
+    \begin{itemize}
+        \item Danh sách phim, suất chiếu, phòng chiếu, combo.
+        \item Sơ đồ ghế phân biệt ghế trống, ghế VIP, ghế đang chọn và ghế đã đặt.
+        \item Thông tin xác nhận đơn kèm tổng tiền thanh toán.
+        \item Kết quả kiểm tra vé: hợp lệ, đang chờ duyệt, đã sử dụng, đã hủy hoặc không tìm thấy.
+    \end{itemize}
+    \item \textbf{Ghi xuống tệp:} Mọi thay đổi (thêm phim, đặt vé, cập nhật \code{SeatMap}, đổi trạng thái vé) được ghi lại vào thư mục \code{data/}.
+    \item \textbf{Số liệu thống kê:} Tổng doanh thu, số vé đã bán, doanh thu theo ngày và theo phim.
+\end{enumerate}
+
+\subsubsection{Các ràng buộc hệ thống (Constraints)}
+\begin{itemize}
+    \item \textbf{Ràng buộc bộ nhớ:} Mọi vùng nhớ cấp phát bằng \code{new} hoặc \code{new[]} phải được thu hồi bằng \code{delete} hoặc \code{delete[]} tương ứng.
+    \item \textbf{Ràng buộc thư viện:} Không dùng container STL cho dữ liệu nghiệp vụ; mảng động và bảng băm được tự cài đặt bằng Template.
+    \item \textbf{Ràng buộc toàn vẹn dữ liệu:} Một ghế trong một suất chiếu chỉ được bán cho một người; hai suất chiếu trong cùng một phòng, cùng một ngày không được chồng lấn thời gian.
+\end{itemize}
+
+\subsection{Phân tích và ứng dụng cấu trúc dữ liệu trong hệ thống}
+\subsubsection{Tổng quan lựa chọn cấu trúc dữ liệu}
+Theo yêu cầu của đồ án, hệ thống không sử dụng các container của STL (\code{std::vector}, \code{std::map}, \code{std::unordered_map}, \ldots) để lưu trữ dữ liệu nghiệp vụ. Thay vào đó, nhóm tự cài đặt ba cấu trúc dữ liệu, được trình bày trong Bảng~\ref{tab:ctdl}. Riêng chuỗi ký tự, hệ thống vẫn sử dụng \code{std::string}.
+
+\begin{table}[H]
+\centering
+\caption{Các cấu trúc dữ liệu tự cài đặt và nơi sử dụng}\label{tab:ctdl}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.9cm}X@{}}
+\toprule
+\textbf{Cấu trúc} & \textbf{Nơi sử dụng} & \textbf{Lý do chọn}\\
+\midrule
+\code{DynamicArray<T>} & Danh sách phim, phòng, suất chiếu, vé, khách hàng, thu ngân, quản trị viên, sơ đồ ghế; kết quả các hàm lọc; danh sách mã khi sinh mã mới & Số lượng bản ghi thay đổi liên tục, cần truy cập theo chỉ số $O(1)$ và thêm cuối $O(1)$ khấu hao\\
+\code{HashTable<K,V>} & \code{ComboManager} (khóa là mã combo) & Tra cứu combo theo mã trong $O(1)$ trung bình; thêm, cập nhật, xóa theo khóa\\
+\code{SeatMap} (\code{int**}) & Một đối tượng cho mỗi suất chiếu & Ghế có cấu trúc lưới hai chiều cố định; truy cập ghế $(i,j)$ trong $O(1)$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Cấu trúc Mảng động tự co giãn (\texttt{DynamicArray<T>})}
+Mảng tĩnh trong C++ cần biết kích thước tại thời điểm biên dịch, dẫn đến lãng phí bộ nhớ nếu khai báo quá lớn hoặc tràn nếu khai báo quá nhỏ. Nhóm tự thiết kế lớp mẫu \code{DynamicArray<T>} để thay thế \code{std::vector} (Hình~\ref{fig:dynamic_array}).
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    cell/.style={rectangle, draw=black, thick, minimum width=1.4cm, minimum height=0.9cm, align=center, font=\footnotesize},
+    pointer/.style={->, >=stealth, thick, blue}
+]
+    \node[draw, rectangle, fill=gray!20, minimum height=0.9cm, minimum width=2.0cm] (ptr) at (0, 1.6) {\footnotesize\texttt{T* data}};
+    \node[draw, rectangle, fill=green!15, minimum height=0.9cm, minimum width=2.5cm] (sz) at (4.0, 1.6) {\footnotesize\texttt{m\_size = 4}};
+    \node[draw, rectangle, fill=orange!15, minimum height=0.9cm, minimum width=2.8cm] (cap) at (8.4, 1.6) {\footnotesize\texttt{m\_capacity = 8}};
+
+    \foreach \i in {0,1,2,3} {
+        \node[cell, fill=blue!15] (c\i) at (1.6*\i, 0) {\texttt{data[\i]}};
+    }
+    \foreach \i in {4,5,6,7} {
+        \node[cell, dashed, fill=gray!10] (c\i) at (1.6*\i, 0) {\textit{Trống}};
+    }
+    \draw[pointer] (ptr.south) -- (c0.north);
+\end{tikzpicture}}
+\caption{Mô hình tổ chức vùng nhớ động của \texttt{DynamicArray<T>}}
+\label{fig:dynamic_array}
+\end{figure}
+
+\textbf{1. Chiến lược nhân đôi sức chứa và phân tích khấu hao:}
+Sức chứa ban đầu là 4. Khi mảng đầy (\code{m_size == m_capacity}), hàm \code{resize(m_capacity * 2)} cấp phát vùng nhớ mới gấp đôi, chuyển các phần tử cũ sang và giải phóng vùng nhớ cũ. Do đó sức chứa luôn có dạng $4, 8, 16, 32, \ldots$
+
+\textit{Phân tích khấu hao (phương pháp gộp):} Xét $n$ lần gọi \code{push_back} liên tiếp. Mỗi lần ghi một phần tử tốn 1 đơn vị, và các lần mở rộng mảng sao chép tổng cộng không quá $4 + 8 + \cdots + n/2 + n < 2n$ phần tử. Vậy tổng chi phí nhỏ hơn $n + 2n = 3n$, suy ra chi phí trung bình mỗi lần \code{push_back} là $O(1)$ khấu hao.
+
+\textbf{2. Cài đặt Quy tắc 5 thành phần (Rule of Five):}
+Để tránh rò rỉ bộ nhớ, tránh hai đối tượng cùng trỏ vào một vùng nhớ (\textit{shallow copy}), và tối ưu khi truyền đối tượng tạm, \code{DynamicArray} cài đặt đầy đủ 5 thành phần:
+\begin{lstlisting}[language=C++, caption={Cài đặt Rule of Five trong DynamicArray<T>}]
+template <typename T>
+class DynamicArray {
+private:
+    T* data;
+    int m_size;
+    int m_capacity;
+
+public:
+    // 1. Destructor
+    ~DynamicArray() { delete[] data; }
+
+    // 2. Copy Constructor (Sao chep sau - Deep Copy)
+    DynamicArray(const DynamicArray& other) : m_size(other.m_size), m_capacity(other.m_capacity) {
+        data = new T[m_capacity];
+        for (int i = 0; i < m_size; ++i) data[i] = other.data[i];
+    }
+
+    // 3. Copy Assignment Operator
+    DynamicArray& operator=(const DynamicArray& other) {
+        if (this != &other) {
+            delete[] data;
+            m_size = other.m_size;
+            m_capacity = other.m_capacity;
+            data = new T[m_capacity];
+            for (int i = 0; i < m_size; ++i) data[i] = other.data[i];
+        }
+        return *this;
+    }
+
+    // 4. Move Constructor (Chuyen giao so huu vung nho)
+    DynamicArray(DynamicArray&& other) noexcept : data(other.data), m_size(other.m_size), m_capacity(other.m_capacity) {
+        other.data = nullptr;
+        other.m_size = 0;
+        other.m_capacity = 0;
+    }
+
+    // 5. Move Assignment Operator
+    DynamicArray& operator=(DynamicArray&& other) noexcept {
+        if (this != &other) {
+            delete[] data;
+            data = other.data;
+            m_size = other.m_size;
+            m_capacity = other.m_capacity;
+            other.data = nullptr;
+            other.m_size = 0;
+            other.m_capacity = 0;
+        }
+        return *this;
+    }
+};
+\end{lstlisting}
+
+\subsubsection{Cấu trúc Bảng băm nối chuỗi (\texttt{HashTable<K, V>})}
+Với nghiệp vụ tra cứu combo theo mã (\code{maCombo}), nếu dùng tìm kiếm tuyến tính trên mảng thì độ phức tạp là $O(n)$. Nhóm cài đặt bảng băm \code{HashTable<K,V>} giải quyết đụng độ bằng danh sách liên kết riêng (\textit{Separate Chaining}) để đạt thời gian tra cứu trung bình $O(1)$ (Hình~\ref{fig:hash_table}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    >=stealth,
+    thick,
+    bhead/.style={font=\footnotesize\bfseries, text=gray!80!black},
+    bucket/.style={rectangle, draw=orange!85!black, fill=orange!10, minimum width=2.2cm, minimum height=0.65cm, font=\footnotesize\ttfamily\bfseries, align=center},
+    nodedata/.style={rectangle, draw=blue!75!black, fill=blue!8, minimum width=2.4cm, minimum height=0.65cm, font=\scriptsize\bfseries, align=center},
+    nodenext/.style={rectangle, draw=blue!75!black, fill=blue!20, minimum width=0.6cm, minimum height=0.65cm, align=center},
+    nodecoldata/.style={rectangle, draw=red!75!black, fill=red!8, minimum width=2.4cm, minimum height=0.65cm, font=\scriptsize\bfseries, align=center},
+    nodecolnext/.style={rectangle, draw=red!75!black, fill=red!20, minimum width=0.6cm, minimum height=0.65cm, align=center},
+    nullnode/.style={rectangle, draw=gray!50, fill=gray!8, rounded corners=2pt, font=\scriptsize\ttfamily, minimum width=1.1cm, minimum height=0.52cm, align=center},
+    ptr/.style={->, thick, draw=blue!80!black},
+    ptrnull/.style={->, thick, draw=gray!60}
+]
+    \node[bhead] at (1.1, 0.7) {Mảng Bucket (\texttt{m\_table})};
+    \node[bhead] at (6.2, 0.7) {Danh sách liên kết (\texttt{HashNode})};
+
+    \node[bucket] (b0) at (1.1, 0.0) {\texttt{table[0]} \hspace{2pt} $\bullet$};
+    \node[nullnode] (null0) at (3.3, 0.0) {nullptr};
+    \draw[ptrnull] (b0.east) -- (null0.west);
+
+    % Hàng 1: CB005 được chèn sau nên nằm ở ĐẦU chuỗi
+    \node[bucket] (b1) at (1.1, -1.15) {\texttt{table[1]} \hspace{2pt} $\bullet$};
+    \node[nodecoldata] (n1_data) at (3.8, -1.15) {CB005 : VIP Gold};
+    \node[nodecolnext, right=0pt of n1_data] (n1_next) {$\bullet$};
+    \draw[ptr, draw=red!75!black] (b1.east) -- (n1_data.west);
+    \node[draw=red!60, fill=red!5, rounded corners=2pt, font=\tiny\bfseries, text=red!80!black, inner sep=2pt] at ($(n1_data.north)+(0.2cm, 0.3cm)$) {Phần tử mới chèn vào đầu chuỗi};
+
+    \node[nodedata, right=0.8cm of n1_next] (n2_data) {CB001 : Tiêu Chuẩn};
+    \node[nodenext, right=0pt of n2_data] (n2_next) {$\bullet$};
+    \draw[ptr] (n1_next.center) -- (n2_data.west);
+
+    \node[nullnode, right=0.6cm of n2_next] (null1) {nullptr};
+    \draw[ptrnull] (n2_next.center) -- (null1.west);
+
+    \node[bucket] (b2) at (1.1, -2.30) {\texttt{table[2]} \hspace{2pt} $\bullet$};
+    \node[nullnode] (null2) at (3.3, -2.30) {nullptr};
+    \draw[ptrnull] (b2.east) -- (null2.west);
+
+    \node[bucket] (b3) at (1.1, -3.45) {\texttt{table[3]} \hspace{2pt} $\bullet$};
+    \node[nodedata] (n3_data) at (3.8, -3.45) {CB002 : Cặp Đôi};
+    \node[nodenext, right=0pt of n3_data] (n3_next) {$\bullet$};
+    \draw[ptr] (b3.east) -- (n3_data.west);
+    \node[nullnode, right=0.6cm of n3_next] (null3) {nullptr};
+    \draw[ptrnull] (n3_next.center) -- (null3.west);
+
+    \node[bucket] (b4) at (1.1, -4.60) {\texttt{table[4]} \hspace{2pt} $\bullet$};
+    \node[nullnode] (null4) at (3.3, -4.60) {nullptr};
+    \draw[ptrnull] (b4.east) -- (null4.west);
+\end{tikzpicture}
+
+\vspace{2pt}
+{\footnotesize\itshape Ghi chú: Mỗi nút gồm \texttt{[Khóa : Giá trị | next]}. Giả sử \texttt{"CB001"} và \texttt{"CB005"} cùng rơi vào bucket 1; \texttt{CB005} được thêm sau nên được chèn vào đầu danh sách liên kết (thao tác $O(1)$).}
+\caption{Mô hình giải quyết xung đột bằng danh sách liên kết riêng biệt (Separate Chaining)}
+\label{fig:hash_table}
+\end{figure}
+
+\textbf{1. Hàm băm DJB2 cho chuỗi ký tự:}
+Hàm băm DJB2 do Daniel J. Bernstein đề xuất, được dùng phổ biến cho khóa dạng chuỗi nhờ cài đặt đơn giản và cho phân bố khá đều với các chuỗi ngắn như mã combo:
+\begin{equation}
+    \text{hash}_{0} = 5381, \qquad
+    \text{hash}_{i} = ((\text{hash}_{i-1} \ll 5) + \text{hash}_{i-1}) + c_i = \text{hash}_{i-1} \times 33 + c_i
+\end{equation}
+Chỉ số bucket được tính bằng $\text{idx} = \text{hash} \bmod \text{m\_capacity}$.
+\begin{itemize}
+    \item Phép nhân với $33 = 2^5 + 1$ được thực hiện bằng một phép dịch bit và một phép cộng (\code{(hash << 5) + hash}), nhanh hơn phép nhân thông thường.
+    \item Mỗi ký tự mới được cộng vào sau khi giá trị cũ đã được ``trộn'' bằng phép nhân, nên các chuỗi chỉ khác nhau một ký tự (\code{CB001}, \code{CB002}) vẫn cho giá trị băm khác nhau.
+\end{itemize}
+
+\textbf{2. Hệ số tải và cơ chế tái băm (Rehashing):}
+\begin{equation}
+    \alpha = \frac{\text{m\_size}}{\text{m\_capacity}}
+\end{equation}
+Khi $\alpha$ lớn, các danh sách liên kết dài ra và thời gian tra cứu tăng dần về $O(n)$. Trước mỗi lần chèn, nếu $\alpha \ge 0.75$, hàm \code{rehash(m_capacity * 2)} được gọi: cấp phát mảng bucket mới gấp đôi, tính lại vị trí cho từng nút và chuyển con trỏ nút sang bảng mới mà không cần cấp phát lại các nút.
+
+\begin{lstlisting}[language=C++, caption={Cài đặt DJB2 và cơ chế Rehash trong HashTable}]
+template <typename K, typename V>
+class HashTable {
+    // ...
+    size_t hashFunc(const K& key) const {
+        if constexpr (std::is_same_v<K, std::string>) {
+            size_t hash = 5381;
+            for (char c : key) {
+                hash = ((hash << 5) + hash) + static_cast<unsigned char>(c);
+            }
+            return hash;
+        } else {
+            return std::hash<K>{}(key);
+        }
+    }
+
+    void rehash(int newCapacity) {
+        if (newCapacity <= m_capacity) return;
+        HashNode<K, V>** newTable = new HashNode<K, V>*[newCapacity]();
+        for (int i = 0; i < m_capacity; ++i) {
+            HashNode<K, V>* current = m_table[i];
+            while (current != nullptr) {
+                HashNode<K, V>* next = current->next;
+                int newIdx = static_cast<int>(hashFunc(current->key) % newCapacity);
+                current->next = newTable[newIdx];
+                newTable[newIdx] = current;
+                current = next;
+            }
+        }
+        delete[] m_table;
+        m_table = newTable;
+        m_capacity = newCapacity;
+    }
+};
+\end{lstlisting}
+
+\subsubsection{Cấu trúc Ma trận trạng thái ghế 2 chiều (\texttt{SeatMap})}
+Sơ đồ ghế của mỗi suất chiếu được lưu trong lớp \code{SeatMap} bằng con trỏ cấp hai \code{int** trangThai}:
+\begin{itemize}
+    \item Bốn trạng thái ghế được định nghĩa trong \code{enum SeatStatus}:
+    \begin{equation}
+        \text{EMPTY} = 0, \quad \text{BOOKED} = 1, \quad \text{VIP\_EMPTY} = 2, \quad \text{VIP\_BOOKED} = 3
+    \end{equation}
+    \item Cấp phát hai bước: cấp phát mảng con trỏ hàng (\code{trangThai = new int*[soHang]}), sau đó cấp phát từng hàng (\code{trangThai[i] = new int[soCot]}).
+    \item Hàm hủy thu hồi theo thứ tự ngược lại: giải phóng từng hàng trước, sau đó giải phóng mảng con trỏ hàng.
+    \item \code{SeatMap} cài đặt hàm tạo sao chép và toán tử gán sao chép sâu để có thể lưu an toàn trong \code{DynamicArray<SeatMap>}.
+\end{itemize}
+
+\subsubsection{Các công thức nghiệp vụ cốt lõi}
+
+\textbf{1. Xác định ngày cuối tuần bằng công thức Zeller (\code{PriceCalculator}):}
+\begin{equation}
+    h = \left( q + \left\lfloor \frac{13(m+1)}{5} \right\rfloor + K + \left\lfloor \frac{K}{4} \right\rfloor + \left\lfloor \frac{J}{4} \right\rfloor + 5J \right) \bmod 7
+\end{equation}
+Trong đó:
+\begin{itemize}
+    \item $q$: ngày trong tháng ($1 \le q \le 31$).
+    \item $m$: tháng; tháng 1 và tháng 2 được coi là tháng 13 và 14 của năm trước (nếu $m < 3$ thì $m \leftarrow m + 12$ và $\text{year} \leftarrow \text{year} - 1$).
+    \item $K = \text{year} \bmod 100$; \quad $J = \lfloor\text{year} / 100\rfloor$.
+\end{itemize}
+Kết quả $h = 0$ là Thứ Bảy, $h = 1$ là Chủ Nhật, $h = 2$ là Thứ Hai, \ldots, $h = 6$ là Thứ Sáu. Khi $h \in \{0, 1\}$, hệ thống áp dụng phụ thu cuối tuần.
+
+\textbf{2. Công thức tính giá vé (\code{PriceCalculator}):}
+\begin{equation}
+    P = P_{\text{BASE}} + \Delta_{\text{VIP}} + \Delta_{\text{Weekend}} - \Delta_{\text{Early}} + \Delta_{\text{Late}}
+\end{equation}
+trong đó mỗi khoản $\Delta$ chỉ được cộng/trừ khi điều kiện tương ứng trong Bảng~\ref{tab:gia} thỏa mãn.
+
+\textbf{3. Kiểm tra xung đột lịch chiếu (\code{hasTimeConflict}):}
+Khi tạo suất chiếu mới tại phòng $R$, ngày $D$, giờ bắt đầu $T_{\text{start}}$ (tính bằng phút) và thời lượng phim $L$, khoảng thời gian chiếm phòng của suất mới là:
+\begin{equation}
+    T_{\text{end}} = T_{\text{start}} + L + 15 \quad \text{(15 phút dọn dẹp phòng)}
+\end{equation}
+Với mỗi suất chiếu đang hoạt động trong cùng phòng $R$ và ngày $D$, hệ thống coi suất cũ chiếm phòng trong một khối cố định 150 phút: $T_{\text{end}}^{\text{old}} = T_{\text{start}}^{\text{old}} + 150$. Hai suất bị xung đột khi và chỉ khi hai khoảng thời gian giao nhau:
+\begin{equation}
+    \text{Conflict} \iff (T_{\text{start}} < T_{\text{end}}^{\text{old}}) \land (T_{\text{end}} > T_{\text{start}}^{\text{old}})
+\end{equation}
+
+\subsubsection{Đánh giá độ phức tạp thuật toán và cấu trúc dữ liệu}
+
+\begin{table}[H]
+\centering
+\caption{Đánh giá độ phức tạp thời gian và không gian}
+\label{tab:complexity}
+\small
+\begin{tabularx}{\textwidth}{p{4.6cm}>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+\textbf{Cấu trúc / Thuật toán} & \textbf{Truy xuất} & \textbf{Tìm kiếm} & \textbf{Thêm / Xóa} & \textbf{Bộ nhớ} \\
+\midrule
+\code{DynamicArray<T>} & $O(1)$ & $O(n)$ & $O(1)^{*}$ / $O(n)$ & $O(n)$ \\
+\code{HashTable<K,V>} (trung bình) & -- & $O(1)$ & $O(1)$ & $O(n)$ \\
+\code{HashTable<K,V>} (xấu nhất) & -- & $O(n)$ & $O(n)$ & $O(n)$ \\
+\code{SeatMap} (ma trận $h \times w$) & $O(1)$ & $O(h w)$ & $O(1)$ & $O(h w)$ \\
+Kiểm tra xung đột lịch chiếu & -- & $O(|S|)$ & -- & $O(1)$ \\
+Tính thứ trong tuần (Zeller) & $O(1)$ & -- & -- & $O(1)$ \\
+Sinh mã tự tăng (\code{IDGenerator}) & -- & $O(k)$ & -- & $O(1)$ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+{\footnotesize $^{*}$Thêm vào cuối mảng, khấu hao. $|S|$: số suất chiếu; $k$: số mã đã tồn tại.}
+\end{table}
+
+\clearpage
+
+% ==================== MỤC 4 ====================
+\section{PHÂN TÍCH HƯỚNG ĐỐI TƯỢNG VÀ TRIỂN KHAI HỆ THỐNG}
+
+\subsection{Cấu trúc hệ thống hướng đối tượng}
+
+\subsubsection{Kiến trúc tổng thể}
+Mã nguồn được tổ chức theo kiến trúc ba tầng (Hình~\ref{fig:kientruc}):
+\begin{itemize}
+  \item \textbf{Tầng thực thể (\code{models}):} các lớp mô tả dữ liệu nghiệp vụ, có khả năng chuyển thành một dòng văn bản (\code{toString}) và dựng lại từ dòng văn bản (\code{fromString}).
+  \item \textbf{Tầng nghiệp vụ (\code{managers}):} mỗi manager sở hữu một tập đối tượng thực thể, cung cấp các thao tác thêm, sửa, tìm, lọc và đọc/ghi tệp. Tầng này không phụ thuộc vào Qt.
+  \item \textbf{Tầng giao diện (\code{ui}):} các widget Qt gọi xuống manager qua con trỏ được truyền vào hàm khởi tạo.
+  \item \textbf{Thành phần dùng chung:} \code{core} (\code{DynamicArray}, \code{HashTable}) và \code{utils} (\code{FileManager}, \code{IDGenerator}, \code{PriceCalculator}, \code{Validator}, \code{SystemDate}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    % LƯU Ý: đổi tên file "Ảnh màn hình 2026-11-10 lúc 15.31.20.png" thành "kien_truc.png"
+    \includegraphics[width=\textwidth]{Picture/kien_truc.png}
+    \caption{Kiến trúc ba tầng của hệ thống}
+    \label{fig:kientruc}
+\end{figure}
+
+\begin{lstlisting}[style=plain,caption={Cấu trúc thư mục mã nguồn của dự án}]
+PBL2-Cinema-Booking-System/
+|-- CMakeLists.txt
+|-- data/              (9 tep du lieu .txt)
+|-- posters/           (anh poster phim)
+|-- include/
+|   |-- core/          DynamicArray.h, HashTable.h
+|   |-- models/        User, Customer, Cashier, Admin, Movie, Room,
+|   |                  Showtime, SeatMap, Seat, Ticket, Combo
+|   |-- managers/      User/Movie/Room/Showtime/Ticket/Combo/StatisticManager
+|   `-- utils/         FileManager, IDGenerator, PriceCalculator,
+|                      Validator, SystemDate
+|-- src/               main.cpp, models/, managers/, utils/
+`-- ui/                login/, customer/, cashier/, admin/, common/
+\end{lstlisting}
+
+\textbf{Điểm khởi tạo của chương trình.} Hàm \code{main()} tạo đối tượng \code{QApplication}, thiết lập giao diện (style Fusion và bảng màu chung), sau đó tạo cửa sổ chính \code{MainWindow}. \code{MainWindow} khởi tạo các manager (\code{UserManager}, \code{MovieManager}, \code{RoomManager}, \code{ShowtimeManager}, \code{TicketManager}, \code{ComboManager}), nạp dữ liệu từ thư mục \code{data/} và hiển thị màn hình đăng nhập. Sau khi đăng nhập thành công, chương trình chuyển sang bảng điều khiển tương ứng với vai trò của tài khoản.
+
+\subsubsection{Bốn đặc trưng cơ bản của Lập trình hướng đối tượng}
+
+\begin{table}[H]
+\centering
+\caption{Bảng phân tích 4 đặc trưng OOP trong hệ thống}
+\label{tab:oop_features}
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm}p{5.5cm}X}
+\toprule
+\textbf{Đặc trưng OOP} & \textbf{Hiện thực trong dự án} & \textbf{Lợi ích kỹ thuật} \\
+\midrule
+\textbf{1. Đóng gói} \newline (Encapsulation) & Thuộc tính của các lớp (\code{User}, \code{Movie}, \code{SeatMap}, \code{Ticket}, \ldots) đặt ở phạm vi \code{private}, truy cập qua getter/setter. & Bảo vệ trạng thái nội bộ của đối tượng, tránh bị sửa đổi trực tiếp từ bên ngoài. \\
+\midrule
+\textbf{2. Kế thừa} \newline (Inheritance) & Lớp cơ sở \code{User} được kế thừa bởi \code{Customer}, \code{Cashier} và \code{Admin}. & Tái sử dụng các thuộc tính chung (tài khoản, mật khẩu, số điện thoại, tuổi, vai trò), dễ mở rộng thêm vai trò mới. \\
+\midrule
+\textbf{3. Đa hình} \newline (Polymorphism) & Hàm ảo thuần túy \code{getRoleName()} trong \code{User} được ghi đè (\code{override}) ở từng lớp con. & Gọi hàm qua con trỏ/tham chiếu \code{User} sẽ thực thi đúng phiên bản của lớp con tại thời điểm chạy. \\
+\midrule
+\textbf{4. Trừu tượng} \newline (Abstraction) & \code{User} là lớp trừu tượng, không thể tạo đối tượng trực tiếp. Tầng giao diện chỉ gọi các phương thức của Manager mà không cần biết chi tiết đọc/ghi tệp. & Ẩn chi tiết cài đặt, giảm sự phụ thuộc giữa các tầng. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Sơ đồ phân cấp kế thừa lớp Người dùng}
+\code{User} là lớp trừu tượng vì có hàm ảo thuần túy \code{virtual std::string getRoleName() const = 0} và hàm hủy ảo \code{virtual ~User()}. Ba lớp con ghi đè \code{getRoleName()} và bổ sung thuộc tính riêng cùng các hàm \code{toString()}, \code{fromString()} riêng (Hình~\ref{fig:user_hierarchy}). Dữ liệu đọc từ ba tệp \code{customers.txt}, \code{cashiers.txt}, \code{admins.txt} được dựng thành ba mảng động tương ứng trong \code{UserManager}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  cls/.style={draw, rectangle split, rectangle split parts=3, fill=blue!5,
+              font=\scriptsize, align=left, text width=4.0cm, inner sep=3pt},
+  inherit/.style={-{Triangle[open,length=3mm,width=3mm]}, thick}
+]
+  \node[cls, fill=yellow!10, text width=5.4cm] (user) at (0,0) {
+    \centering\textbf{\textit{User}} \textit{(abstract)}
+    \nodepart{second}
+    - taiKhoan : string\\
+    - matKhau : string\\
+    - soDienThoai : string\\
+    - tuoi : int\\
+    - vaiTro : string
+    \nodepart{third}
+    + getter / setter\\
+    + \textit{getRoleName() : string = 0}\\
+    + toString() : string\\
+    + virtual \~{}User()
+  };
+
+  \node[cls] (cus) at (-5.0,-5.2) {
+    \centering\textbf{Customer}
+    \nodepart{second}
+    - maKhachHang : string
+    \nodepart{third}
+    + getRoleName() : string\\
+    + toString() : string\\
+    + fromString(line) : Customer
+  };
+  \node[cls] (cas) at (0,-5.2) {
+    \centering\textbf{Cashier}
+    \nodepart{second}
+    - maNhanVien : string\\
+    - tenNhanVien : string
+    \nodepart{third}
+    + getRoleName() : string\\
+    + toString() : string\\
+    + fromString(line) : Cashier
+  };
+  \node[cls] (adm) at (5.0,-5.2) {
+    \centering\textbf{Admin}
+    \nodepart{second}
+    - maQuanLy : string\\
+    - tenQuanLy : string
+    \nodepart{third}
+    + getRoleName() : string\\
+    + toString() : string\\
+    + fromString(line) : Admin
+  };
+
+  \coordinate (mid) at ($(user.south)+(0,-0.7)$);
+  \draw[thick] (cus.north) |- (mid);
+  \draw[thick] (adm.north) |- (mid);
+  \draw[thick] (cas.north) -- (mid);
+  \draw[inherit] (mid) -- (user.south);
+\end{tikzpicture}
+\caption{Sơ đồ phân cấp kế thừa lớp Người dùng (User Hierarchy)}
+\label{fig:user_hierarchy}
+\end{figure}
+
+\subsubsection{Các lớp thực thể dữ liệu (Models)}
+\begin{itemize}
+    \item \textbf{\code{Movie}:} mã phim, tên phim, thể loại, thời lượng, giới hạn tuổi, mô tả ngắn, nội dung chi tiết, đường dẫn poster và trạng thái.
+    \item \textbf{\code{Room}:} mã phòng, tên phòng, số hàng ghế, số cột ghế và trạng thái hoạt động.
+    \item \textbf{\code{Showtime}:} liên kết một phim (\code{maPhim}) với một phòng (\code{maPhong}) tại một ngày (\code{ngayChieu}) và giờ (\code{gioChieu}) cụ thể.
+    \item \textbf{\code{SeatMap}:} ma trận trạng thái ghế của một suất chiếu, xác định bởi \code{maSuatChieu}.
+    \item \textbf{\code{Ticket}:} mã vé, mã suất chiếu, mã khách hàng, mã nhân viên, vị trí ghế (\code{hang}, \code{cot}), giá vé, combo, ngày mua, trạng thái và mã đơn (\code{maCumVe}).
+    \item \textbf{\code{Combo}:} mã combo, tên combo, chi tiết, đơn giá và trạng thái bán.
+\end{itemize}
+
+\subsubsection{Các lớp điều khiển nghiệp vụ (Managers)}
+\begin{itemize}
+    \item \textbf{\code{UserManager}:} quản lý \code{DynamicArray<Customer>}, \code{DynamicArray<Cashier>}, \code{DynamicArray<Admin>}; xử lý đăng nhập, đăng ký và đổi mật khẩu.
+    \item \textbf{\code{MovieManager}:} quản lý \code{DynamicArray<Movie>}; thêm, sửa, ngừng chiếu, lọc phim đang chiếu và tìm kiếm theo từ khóa.
+    \item \textbf{\code{RoomManager}:} quản lý \code{DynamicArray<Room>}; thêm, sửa và ngừng hoạt động phòng chiếu.
+    \item \textbf{\code{ShowtimeManager}:} quản lý \code{DynamicArray<Showtime>} và \code{DynamicArray<SeatMap>}; kiểm tra xung đột lịch chiếu và tự động tạo sơ đồ ghế cho suất chiếu mới.
+    \item \textbf{\code{TicketManager}:} quản lý \code{DynamicArray<Ticket>}; tạo vé, sinh mã đơn, duyệt đơn, hủy đơn, đánh dấu đã sử dụng và lọc vé theo khách hàng.
+    \item \textbf{\code{ComboManager}:} lưu combo trong \code{HashTable<std::string, Combo>} để tra cứu theo mã với thời gian trung bình $O(1)$.
+    \item \textbf{\code{StatisticManager}:} gồm các hàm tĩnh tính tổng doanh thu, doanh thu theo ngày, doanh thu theo phim, số vé đã bán và số vé đã sử dụng.
+\end{itemize}
+
+\subsubsection{Các lớp tiện ích (Utils)}
+\begin{itemize}
+    \item \textbf{\code{FileManager}:} đọc/ghi tệp theo dòng (\code{readLines()}, \code{writeLines()}) và xác định đường dẫn thư mục dữ liệu.
+    \item \textbf{\code{IDGenerator}:} sinh mã tự tăng, ví dụ \code{generateID("TK", existingIDs)} cho ra \code{TK001}, \code{TK002}, \ldots
+    \item \textbf{\code{PriceCalculator}:} tính giá vé, sử dụng công thức Zeller để xác định ngày cuối tuần.
+    \item \textbf{\code{Validator}:} kiểm tra tên tài khoản, độ dài mật khẩu, số điện thoại, định dạng ngày và giờ.
+\end{itemize}
+
+\subsubsection{Mối quan hệ giữa các lớp}
+\begin{enumerate}
+    \item \textbf{Kế thừa (Inheritance):} \code{Customer}, \code{Cashier}, \code{Admin} kế thừa từ \code{User}.
+    \item \textbf{Hợp thành (Composition):} mỗi Manager chứa trực tiếp (theo giá trị) mảng các đối tượng thực thể, ví dụ \code{TicketManager} chứa \code{DynamicArray<Ticket>}. Khi Manager bị hủy, các đối tượng này cũng bị hủy theo.
+    \item \textbf{Kết tập (Aggregation):} các widget giao diện giữ con trỏ tới các Manager do \code{MainWindow} tạo ra; widget bị hủy không làm hủy Manager.
+    \item \textbf{Liên kết (Association):} \code{Showtime} tham chiếu tới \code{Movie} và \code{Room} qua \code{maPhim}, \code{maPhong}; \code{SeatMap} và \code{Ticket} tham chiếu tới \code{Showtime} qua \code{maSuatChieu}.
+    \item \textbf{Phụ thuộc (Dependency):} \code{StatisticManager} nhận \code{DynamicArray<Ticket>} và \code{DynamicArray<Showtime>} làm tham số để tính toán, không lưu giữ chúng.
+\end{enumerate}
+
+\subsection{Kết quả}
+
+\subsubsection{Giao diện chính của chương trình}
+Chương trình được xây dựng hoàn toàn bằng giao diện đồ họa (GUI) sử dụng thư viện Qt6 Widgets. Sau khi đăng nhập, hệ thống tự động chuyển tới bảng điều khiển tương ứng với vai trò của tài khoản (Khách hàng, Thu ngân hoặc Quản trị viên). Mỗi bảng điều khiển gồm thanh điều hướng bên trái và vùng nội dung chính bên phải.
+
+\textbf{a. Màn hình Đăng nhập và Đăng ký (\code{LoginWindow}, \code{RegisterWindow}).} Người dùng nhập tài khoản và mật khẩu để đăng nhập (Hình~\ref{fig:gui_login}); khách hàng mới có thể tạo tài khoản với tên đăng nhập, mật khẩu, số điện thoại và độ tuổi (Hình~\ref{fig:gui_register}).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/01_gui_login.png}
+        \caption{Màn hình Đăng nhập}
+        \label{fig:gui_login}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/02_gui_register.png}
+        \caption{Màn hình Đăng ký tài khoản}
+        \label{fig:gui_register}
+    \end{minipage}
+\end{figure}
+
+\textbf{b. Bảng điều khiển Khách hàng (\code{CustomerDashboard}).} Khách hàng chọn suất chiếu theo ngày (Hình~\ref{fig:gui_customer_showtimes}), chọn ghế trên sơ đồ bằng chuột (Hình~\ref{fig:gui_customer_seat}), xác nhận đơn kèm combo (Hình~\ref{fig:gui_customer_confirm}) và xem lại các vé đã đặt (Hình~\ref{fig:gui_customer_tickets}).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/03_gui_customer_showtimes.png}
+        \caption{Chọn suất chiếu theo ngày}
+        \label{fig:gui_customer_showtimes}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/04_gui_customer_seat.jpg}
+        \caption{Sơ đồ ghế, đang chọn F5, F6, F7}
+        \label{fig:gui_customer_seat}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/06_gui_customer_confirm.png}
+        \caption{Xác nhận thông tin đặt vé}
+        \label{fig:gui_customer_confirm}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/08_gui_customer_my_tickets.jpg}
+        \caption{Danh sách vé của khách hàng}
+        \label{fig:gui_customer_tickets}
+    \end{minipage}
+\end{figure}
+
+\textbf{c. Bảng điều khiển Thu ngân (\code{CashierDashboard}).} Ngoài chức năng bán vé tại quầy theo 6 bước, thu ngân duyệt hoặc hủy các đơn đang chờ (Hình~\ref{fig:gui_cashier_approve}) và kiểm tra, soát vé vào cửa theo mã vé (Hình~\ref{fig:gui_cashier_check}).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/17_gui_cashier_approve_orders.png}
+        \caption{Duyệt đơn vé \texttt{PENDING}}
+        \label{fig:gui_cashier_approve}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/16_gui_cashier_check_ticket.png}
+        \caption{Kiểm tra và soát vé}
+        \label{fig:gui_cashier_check}
+    \end{minipage}
+\end{figure}
+
+\textbf{d. Bảng điều khiển Quản trị viên (\code{AdminDashboard}).} Gồm các mục Quản lý phim (Hình~\ref{fig:gui_admin_movies}), Quản lý phòng, Quản lý suất chiếu (Hình~\ref{fig:gui_admin_showtimes}), Quản lý combo và Báo cáo thống kê (Hình~\ref{fig:gui_admin_stats}).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/25_gui_admin_movies.jpg}
+        \caption{Quản lý danh mục phim}
+        \label{fig:gui_admin_movies}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Picture/ui/22_gui_admin_showtimes.jpg}
+        \caption{Quản lý suất chiếu}
+        \label{fig:gui_admin_showtimes}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Picture/ui/20_gui_admin_stats_2.png}
+    \caption{Màn hình thống kê doanh thu}
+    \label{fig:gui_admin_stats}
+\end{figure}
+
+\subsubsection{Kết quả kiểm thử chương trình}
+Nhóm thực hiện kiểm thử hộp đen (\textit{Black-box testing}) với 8 ca kiểm thử chức năng chính, được mô tả trong Bảng~\ref{tab:test_cases}.
+
+\begin{table}[H]
+\centering
+\caption{Các ca kiểm thử chức năng của hệ thống}
+\label{tab:test_cases}
+\footnotesize
+\begin{tabularx}{\textwidth}{c p{3.0cm} X X c}
+\toprule
+\textbf{Mã TC} & \textbf{Kịch bản kiểm thử} & \textbf{Dữ liệu đầu vào} & \textbf{Kết quả mong đợi} & \textbf{Đánh giá} \\
+\midrule
+TC01 & Đăng ký tài khoản khách hàng mới & Tài khoản mới chưa tồn tại, MK: \texttt{pass123}, SĐT: \texttt{0912345678}, Tuổi: 20 & Tạo tài khoản thành công, mã khách hàng (ví dụ \texttt{KH005}) được sinh tự động và lưu vào \texttt{customers.txt} & Đạt \\
+\midrule
+TC02 & Đăng ký trùng tên tài khoản & Tên tài khoản đã tồn tại trong hệ thống & Hiển thị lỗi ``Tài khoản đã tồn tại!'', không tạo tài khoản & Đạt \\
+\midrule
+TC03 & Kiểm tra xung đột lịch chiếu & Tạo suất 09:30 tại phòng \texttt{RM001}, ngày đã có suất 09:00 & Hiển thị cảnh báo ``Phòng chiếu đã có suất chiếu trùng khung giờ này!'', không lưu suất mới & Đạt \\
+\midrule
+TC04 & Đặt vé và khóa ghế & Khách chọn ghế F5, F6, F7 tại suất \texttt{ST034}, kèm 3 Combo Snack Teen & Tạo đơn \texttt{ORD004} ở trạng thái \texttt{PENDING}; ba ghế chuyển sang đã đặt & Đạt \\
+\midrule
+TC05 & Thu ngân duyệt đơn & Chọn đơn \texttt{ORD004}, bấm \textit{Duyệt Đơn} & Toàn bộ vé trong đơn chuyển sang \texttt{VALID} & Đạt \\
+\midrule
+TC06 & Soát vé lần đầu & Nhập mã vé \texttt{VALID}, bấm \textit{Xác Nhận Sử Dụng Vé} & Thông báo xác nhận thành công, vé chuyển sang \texttt{USED} & Đạt \\
+\midrule
+TC07 & Soát lại vé đã sử dụng & Nhập lại mã vé ở TC06 & Trạng thái hiển thị ``ĐÃ SỬ DỤNG'', nút xác nhận bị vô hiệu hóa & Đạt \\
+\midrule
+TC08 & Tính bền vững dữ liệu & Đóng và mở lại chương trình sau khi đặt vé & Dữ liệu ghế, vé và đơn được nạp lại đúng như trước khi đóng & Đạt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Nhận xét và đánh giá}
+\begin{itemize}
+    \item \textbf{Ưu điểm:}
+    \begin{itemize}
+        \item Đáp ứng các yêu cầu của học phần PBL2: tự cài đặt cấu trúc dữ liệu thay cho container STL, vận dụng đầy đủ 4 đặc trưng OOP.
+        \item Tra cứu combo qua \code{HashTable} đạt thời gian trung bình $O(1)$; thêm phần tử vào \code{DynamicArray} đạt $O(1)$ khấu hao.
+        \item Các lớp quản lý bộ nhớ động (\code{DynamicArray}, \code{HashTable}, \code{SeatMap}) cài đặt đầy đủ hàm hủy, sao chép sâu và (với \code{DynamicArray}) ngữ nghĩa di chuyển.
+        \item Giao diện đồ họa Qt6 trực quan, phân quyền rõ ràng cho 3 vai trò; các luồng nghiệp vụ chính (đặt vé, duyệt vé, soát vé, thống kê) hoạt động đúng.
+    \end{itemize}
+    \item \textbf{Hạn chế:}
+    \begin{itemize}
+        \item Dữ liệu lưu bằng tệp văn bản, mỗi lần cập nhật phải ghi lại toàn bộ tệp; tốc độ sẽ giảm khi số lượng vé lớn.
+        \item Ứng dụng chạy trên một máy, chưa hỗ trợ nhiều người dùng truy cập đồng thời qua mạng.
+        \item Kiểm tra xung đột lịch chiếu đang coi suất chiếu cũ chiếm một khối cố định 150 phút thay vì dùng đúng thời lượng phim.
+        \item Chưa kiểm tra trùng số điện thoại khi đăng ký.
+        \item Mật khẩu được lưu dạng văn bản thuần, chưa được băm (ví dụ SHA-256 kèm Salt).
+    \end{itemize}
+\end{itemize}
+
+\clearpage
+
+% ==================== KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN ====================
+\section*{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\addcontentsline{toc}{section}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\subsection*{a. Kết luận}
+\addcontentsline{toc}{subsection}{a. Kết luận}
+Qua quá trình thực hiện đề tài, nhóm đã đạt được các kết quả sau:
+\begin{enumerate}
+    \item Xây dựng phần mềm \textbf{Hệ thống Đặt vé Xem phim} bằng C++17 với giao diện đồ họa Qt6, phục vụ ba vai trò Khách hàng, Thu ngân và Quản trị viên.
+    \item Tự cài đặt ba cấu trúc dữ liệu: Mảng động (\code{DynamicArray<T>}), Bảng băm nối chuỗi (\code{HashTable<K,V>}) và Ma trận trạng thái ghế (\code{SeatMap}); nắm vững kỹ thuật cấp phát động và quản lý vùng nhớ.
+    \item Áp dụng các nguyên lý OOP (Đóng gói, Kế thừa, Đa hình, Trừu tượng) vào thiết kế hệ thống ba tầng rõ ràng, dễ mở rộng và bảo trì.
+    \item Vận dụng các thuật toán: công thức Zeller xác định ngày cuối tuần, hàm băm DJB2, kiểm tra giao nhau của khoảng thời gian để ngăn xung đột lịch chiếu.
+\end{enumerate}
+
+\subsection*{b. Hướng phát triển}
+\addcontentsline{toc}{subsection}{b. Hướng phát triển}
+\begin{itemize}
+    \item \textbf{Cơ sở dữ liệu quan hệ:} Chuyển từ tệp văn bản sang SQLite hoặc MySQL để tăng tốc độ truy vấn và đảm bảo tính toàn vẹn giao dịch.
+    \item \textbf{Hoàn thiện nghiệp vụ:} Dùng đúng thời lượng phim của suất cũ khi kiểm tra xung đột lịch chiếu; kiểm tra trùng số điện thoại khi đăng ký; bổ sung thống kê theo trạng thái vé và tỷ lệ lấp đầy phòng.
+    \item \textbf{Thanh toán trực tuyến và mã QR:} Kết nối cổng thanh toán (VNPay, MoMo) và sinh mã QR cho vé điện tử.
+    \item \textbf{Bảo mật:} Băm mật khẩu bằng bcrypt hoặc SHA-256 kèm Salt.
+    \item \textbf{Đa nền tảng:} Phát triển phiên bản Web và Mobile, đồng bộ dữ liệu qua máy chủ trung tâm.
+\end{itemize}
+
+\clearpage
+
+% ==================== TÀI LIỆU THAM KHẢO ====================
+\section*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+
+\begin{enumerate}
+    \item Qt Group, \textit{Qt Documentation – Qt Widgets}, \url{https://doc.qt.io}.
+    \item Daniel J. Bernstein, \textit{DJB2 Hash Function}, \url{http://www.cse.yorku.ca/~oz/hash.html}.
+    \item GS. Phạm Văn Ất, \textit{Giáo trình C++ \& Lập trình hướng đối tượng}, NXB Bách Khoa Hà Nội, 2012.
+    \item Tài liệu bài giảng học phần Cấu trúc dữ liệu và Giải thuật.
+    \item Tài liệu bài giảng học phần Lập trình hướng đối tượng.
+\end{enumerate}
+
+\clearpage
+
+% ==================== PHỤ LỤC ====================
+\appendix
+\section*{PHỤ LỤC: CHƯƠNG TRÌNH NGUỒN CỐT LÕI}
+\addcontentsline{toc}{section}{PHỤ LỤC: CHƯƠNG TRÌNH NGUỒN CỐT LÕI}
+
+Dưới đây là mã nguồn các cấu trúc dữ liệu trọng tâm do nhóm tự cài đặt.
+
+\subsection*{1. Mảng động tự co giãn (DynamicArray.h)}
+\begin{lstlisting}[language=C++]
+#ifndef DYNAMICARRAY_H
+#define DYNAMICARRAY_H
+
+#include <stdexcept>
+#include <algorithm>
+
+template <typename T>
+class DynamicArray {
+private:
+    T* data;
+    int m_size;
+    int m_capacity;
+
+public:
+    DynamicArray() : m_size(0), m_capacity(4) {
+        data = new T[m_capacity];
+    }
+
+    ~DynamicArray() {
+        delete[] data;
+    }
+
+    DynamicArray(const DynamicArray& other) : m_size(other.m_size), m_capacity(other.m_capacity) {
+        data = new T[m_capacity];
+        for (int i = 0; i < m_size; ++i) {
+            data[i] = other.data[i];
+        }
+    }
+
+    DynamicArray& operator=(const DynamicArray& other) {
+        if (this != &other) {
+            delete[] data;
+            m_size = other.m_size;
+            m_capacity = other.m_capacity;
+            data = new T[m_capacity];
+            for (int i = 0; i < m_size; ++i) {
+                data[i] = other.data[i];
+            }
+        }
+        return *this;
+    }
+
+    DynamicArray(DynamicArray&& other) noexcept : data(other.data), m_size(other.m_size), m_capacity(other.m_capacity) {
+        other.data = nullptr;
+        other.m_size = 0;
+        other.m_capacity = 0;
+    }
+
+    DynamicArray& operator=(DynamicArray&& other) noexcept {
+        if (this != &other) {
+            delete[] data;
+            data = other.data;
+            m_size = other.m_size;
+            m_capacity = other.m_capacity;
+            other.data = nullptr;
+            other.m_size = 0;
+            other.m_capacity = 0;
+        }
+        return *this;
+    }
+
+    int size() const { return m_size; }
+    int capacity() const { return m_capacity; }
+    bool isEmpty() const { return m_size == 0; }
+
+    T& operator[](int index) {
+        if (index < 0 || index >= m_size) throw std::out_of_range("Index out of bounds");
+        return data[index];
+    }
+
+    const T& operator[](int index) const {
+        if (index < 0 || index >= m_size) throw std::out_of_range("Index out of bounds");
+        return data[index];
+    }
+
+    void resize(int newCapacity) {
+        if (newCapacity <= m_capacity) return;
+        T* newData = new T[newCapacity];
+        for (int i = 0; i < m_size; ++i) {
+            newData[i] = std::move(data[i]);
+        }
+        delete[] data;
+        data = newData;
+        m_capacity = newCapacity;
+    }
+
+    void push_back(const T& value) {
+        if (m_size == m_capacity) resize(m_capacity * 2);
+        data[m_size++] = value;
+    }
+
+    void clear() { m_size = 0; }
+};
+#endif // DYNAMICARRAY_H
+\end{lstlisting}
+
+\newpage
+\subsection*{2. Bảng băm nối chuỗi (HashTable.h)}
+\begin{lstlisting}[language=C++]
+#ifndef HASH_TABLE_H
+#define HASH_TABLE_H
+
+#include <string>
+#include <functional>
+#include <type_traits>
+#include <utility>
+
+template <typename K, typename V>
+struct HashNode {
+    K key;
+    V value;
+    HashNode* next;
+    HashNode(const K& k, const V& v) : key(k), value(v), next(nullptr) {}
+};
+
+template <typename K, typename V>
+class HashTable {
+private:
+    HashNode<K, V>** m_table;
+    int m_capacity;
+    int m_size;
+    constexpr static float LOAD_FACTOR = 0.75f;
+
+    size_t hashFunc(const K& key) const {
+        if constexpr (std::is_same_v<K, std::string>) {
+            size_t hash = 5381;
+            for (char c : key) {
+                hash = ((hash << 5) + hash) + static_cast<unsigned char>(c);
+            }
+            return hash;
+        } else {
+            return std::hash<K>{}(key);
+        }
+    }
+
+    void rehash(int newCapacity) {
+        if (newCapacity <= m_capacity) return;
+        HashNode<K, V>** newTable = new HashNode<K, V>*[newCapacity]();
+        for (int i = 0; i < m_capacity; ++i) {
+            HashNode<K, V>* current = m_table[i];
+            while (current != nullptr) {
+                HashNode<K, V>* next = current->next;
+                int newIdx = static_cast<int>(hashFunc(current->key) % newCapacity);
+                current->next = newTable[newIdx];
+                newTable[newIdx] = current;
+                current = next;
+            }
+        }
+        delete[] m_table;
+        m_table = newTable;
+        m_capacity = newCapacity;
+    }
+
+public:
+    HashTable(int initialCapacity = 16) : m_capacity(initialCapacity), m_size(0) {
+        if (m_capacity < 4) m_capacity = 4;
+        m_table = new HashNode<K, V>*[m_capacity]();
+    }
+
+    ~HashTable() {
+        clear();
+        delete[] m_table;
+    }
+
+    void insert(const K& key, const V& value) {
+        if ((float)(m_size + 1) / m_capacity >= LOAD_FACTOR) rehash(m_capacity * 2);
+        int idx = static_cast<int>(hashFunc(key) % m_capacity);
+        HashNode<K, V>* current = m_table[idx];
+        while (current != nullptr) {
+            if (current->key == key) {
+                current->value = value;
+                return;
+            }
+            current = current->next;
+        }
+        HashNode<K, V>* newNode = new HashNode<K, V>(key, value);
+        newNode->next = m_table[idx];
+        m_table[idx] = newNode;
+        m_size++;
+    }
+
+    V* find(const K& key) {
+        int idx = static_cast<int>(hashFunc(key) % m_capacity);
+        HashNode<K, V>* current = m_table[idx];
+        while (current != nullptr) {
+            if (current->key == key) return &(current->value);
+            current = current->next;
+        }
+        return nullptr;
+    }
+
+    void clear() {
+        for (int i = 0; i < m_capacity; ++i) {
+            HashNode<K, V>* current = m_table[i];
+            while (current != nullptr) {
+                HashNode<K, V>* toDelete = current;
+                current = current->next;
+                delete toDelete;
+            }
+            m_table[i] = nullptr;
+        }
+        m_size = 0;
+    }
+};
+#endif // HASH_TABLE_H
+\end{lstlisting}
+
+\newpage
+\subsection*{3. Ma trận trạng thái ghế (SeatMap.cpp)}
+\begin{lstlisting}[language=C++]
+#include "models/SeatMap.h"
+#include <sstream>
+
+void SeatMap::allocateMemory() {
+    trangThai = new int*[soHang];
+    for (int i = 0; i < soHang; ++i) {
+        trangThai[i] = new int[soCot];
+        for (int j = 0; j < soCot; ++j) trangThai[i][j] = EMPTY;
+    }
+}
+
+void SeatMap::freeMemory() {
+    if (trangThai != nullptr) {
+        for (int i = 0; i < soHang; ++i) delete[] trangThai[i];
+        delete[] trangThai;
+        trangThai = nullptr;
+    }
+}
+
+void SeatMap::copyFrom(const SeatMap& other) {
+    maSuatChieu = other.maSuatChieu;
+    soHang = other.soHang;
+    soCot = other.soCot;
+    allocateMemory();
+    for (int i = 0; i < soHang; ++i) {
+        for (int j = 0; j < soCot; ++j) trangThai[i][j] = other.trangThai[i][j];
+    }
+}
+
+SeatMap::SeatMap() : soHang(0), soCot(0), trangThai(nullptr) {}
+
+SeatMap::~SeatMap() { freeMemory(); }
+
+SeatMap::SeatMap(const SeatMap& other) : soHang(0), soCot(0), trangThai(nullptr) {
+    copyFrom(other);
+}
+
+SeatMap& SeatMap::operator=(const SeatMap& other) {
+    if (this != &other) {
+        freeMemory();
+        copyFrom(other);
+    }
+    return *this;
+}
+
+void SeatMap::bookSeat(int row, int col) {
+    if (row >= 0 && row < soHang && col >= 0 && col < soCot) {
+        if (trangThai[row][col] == EMPTY) trangThai[row][col] = BOOKED;
+        else if (trangThai[row][col] == VIP_EMPTY) trangThai[row][col] = VIP_BOOKED;
+    }
+}
+
+void SeatMap::cancelSeat(int row, int col) {
+    if (row >= 0 && row < soHang && col >= 0 && col < soCot) {
+        if (trangThai[row][col] == BOOKED) trangThai[row][col] = EMPTY;
+        else if (trangThai[row][col] == VIP_BOOKED) trangThai[row][col] = VIP_EMPTY;
+    }
+}
+\end{lstlisting}
+
+\end{document}
