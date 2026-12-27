@@ -1,0 +1,7 @@
+giới thiệu -> demo -> nói về code/ oop -> ăn chửi -> về
+
+
+
+1) giới thiệu: chương trình của tụi em là về hệ thống đặt vé xem phim, tụi em dùng ngôn ngữ C++ và dùng Qt6 để làm giao diện, thì đầu tiên tụi em xin phép demo chương trình trước 
+
+2)

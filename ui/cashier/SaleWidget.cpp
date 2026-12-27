@@ -721,7 +721,7 @@ void SaleWidget::setupStep6(QWidget* page) {
     badge->setStyleSheet("color: #059669; font-size: 11px; font-weight: 600; border: none; background: transparent;");
 
     confirmLabel = new QLabel("Thanh Toán Thành Công!", card);
-    confirmLabel->setStyleSheet("color: #1E293B; font-size: 22px; font-weight: 600; border: none; background: transparent;");
+    confirmLabel->setStyleSheet("color: #059669; font-size: 22px; font-weight: 600; border: none; background: transparent;");
     confirmLabel->setAlignment(Qt::AlignCenter);
 
     QLabel *sub = new QLabel("Vé đã được xuất và kích hoạt hợp lệ ngay lập tức.", card);

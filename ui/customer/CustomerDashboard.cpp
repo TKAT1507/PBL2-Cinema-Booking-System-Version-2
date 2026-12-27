@@ -124,7 +124,7 @@ CustomerDashboard::CustomerDashboard(const QString& maKH, UserManager* userMgr, 
     showtimeListWidget = new ShowtimeListWidget(showtimeManager, movieManager, this);
     seatSelectionWidget = new SeatSelectionWidget(showtimeManager, ticketManager, this);
     comboSelectionWidget = new ComboSelectionWidget(comboManager, this);
-    bookingConfirmWidget = new BookingConfirmWidget(maKhachHang, ticketManager, showtimeManager, comboManager, this);
+    bookingConfirmWidget = new BookingConfirmWidget(maKhachHang, ticketManager, showtimeManager, comboManager, movieManager, this);
     myTicketsWidget = new MyTicketsWidget(maKhachHang, ticketManager, showtimeManager, movieManager, this);
 
     stackedWidget->addWidget(movieListWidget);        // 0

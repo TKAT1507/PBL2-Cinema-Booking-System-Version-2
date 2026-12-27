@@ -74,8 +74,10 @@ MovieManagementWidget::MovieManagementWidget(MovieManager* movieMgr, QWidget* pa
     connect(btnAdd, &QPushButton::clicked, this, &MovieManagementWidget::addMovie);
     connect(btnEdit, &QPushButton::clicked, this, &MovieManagementWidget::editMovie);
     connect(btnDelete, &QPushButton::clicked, this, &MovieManagementWidget::deleteMovie);
+    connect(table, &QTableWidget::itemSelectionChanged, this, &MovieManagementWidget::updateToggleButton);
 
     loadData();
+    updateToggleButton();
 }
 
 void MovieManagementWidget::loadData() {
@@ -457,17 +459,43 @@ void MovieManagementWidget::editMovie() {
     }
 }
 
+void MovieManagementWidget::updateToggleButton() {
+    int row = table->currentRow();
+    if (row >= 0 && table->item(row, 0)) {
+        std::string id = table->item(row, 0)->text().toStdString();
+        Movie* m = movieManager->findById(id);
+        if (m && !m->getTrangThai()) {
+            btnDelete->setText("Bật Chiếu Lại");
+            btnDelete->setStyleSheet(Theme::successButtonStyle(38, 13));
+            return;
+        }
+    }
+    btnDelete->setText("Ngừng Chiếu");
+    btnDelete->setStyleSheet(Theme::dangerOutlineButtonStyle(38, 13));
+}
+
 void MovieManagementWidget::deleteMovie() {
     int row = table->currentRow();
     if (row < 0) {
-        QMessageBox::warning(this, "Cảnh Báo", "Vui lòng chọn phim cần ngừng chiếu!");
+        QMessageBox::warning(this, "Cảnh Báo", "Vui lòng chọn phim cần thay đổi trạng thái!");
         return;
     }
     std::string id = table->item(row, 0)->text().toStdString();
-    if (QMessageBox::question(this, "Xác Nhận", "Bạn có muốn xóa (ngừng chiếu) phim này?") == QMessageBox::Yes) {
-        if (movieManager->deleteMovie(id)) {
-            movieManager->save();
+    Movie* m = movieManager->findById(id);
+    if (!m) return;
+
+    bool currentlyActive = m->getTrangThai();
+    QString confirmMsg = currentlyActive
+        ? "Bạn có muốn ngừng chiếu phim này?"
+        : "Bạn có muốn bật chiếu lại phim này?";
+
+    if (QMessageBox::question(this, "Xác Nhận", confirmMsg) == QMessageBox::Yes) {
+        if (movieManager->setMovieStatus(id, !currentlyActive)) {
             loadData();
+            if (row < table->rowCount()) {
+                table->selectRow(row);
+            }
+            updateToggleButton();
         }
     }
 }

@@ -1,0 +1,5 @@
+thiếu poster
+chữ thanh toán thành công cas bị chìm
+mua vé ko cung cấp mã vé, cus ko ghi lại tên phim
+Phim ngừng chiếu biến mất khỏi Thống kê: Nếu demo bấm "Ngừng chiếu" 1 phim rồi vào xem thống kê theo phim sẽ không chọn lại được phim đó (và không có nút bật chiếu lại).
+try catch nhập dữ liệu

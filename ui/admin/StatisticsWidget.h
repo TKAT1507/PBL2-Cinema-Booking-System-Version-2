@@ -5,6 +5,7 @@
 #include <QDateEdit>
 #include <QComboBox>
 #include <QPushButton>
+#include <QTableWidget>
 
 class TicketManager;
 class ShowtimeManager;
@@ -21,18 +22,21 @@ private:
     ShowtimeManager* showtimeManager;
     MovieManager* movieManager;
 
+    QDateEdit* dateFrom;
+    QDateEdit* dateTo;
+    QComboBox* cbMovies;
+    QPushButton* btnApplyFilter;
+    QPushButton* btnAllTime;
+    QLabel* lblFilterNote;
+
     QLabel* lblTotalRevenue;
     QLabel* lblTotalTickets;
+    QTableWidget* tableRanking;
 
-    QDateEdit* dateEdit;
-    QLabel* lblDateRevenue;
-    QPushButton* btnCheckDate;
+    bool useDateFilter;
 
-    QComboBox* cbMovies;
-    QLabel* lblMovieRevenue;
-    QPushButton* btnCheckMovie;
-
-    void loadOverview();
-    void checkDateRevenue();
-    void checkMovieRevenue();
+    void syncDefaultDateRange();
+    void updateStatisticsView();
+    void onApplyFilter();
+    void onAllTime();
 };
