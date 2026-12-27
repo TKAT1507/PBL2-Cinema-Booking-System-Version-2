@@ -2,6 +2,7 @@
 #include "../common/Theme.h"
 #include "managers/MovieManager.h"
 #include "models/Movie.h"
+#include "utils/Validator.h"
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QHBoxLayout>
@@ -257,7 +258,17 @@ void MovieManagementWidget::addMovie() {
     btnLayout->addWidget(btnOk);
     mainDialogLayout->addLayout(btnLayout);
 
-    connect(btnOk, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(btnOk, &QPushButton::clicked, [&dialog, edtTen, edtTheLoai, edtMoTa, edtNoiDung, edtPoster]() {
+        if (!Validator::hasNoDelimiter(edtTen->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtTheLoai->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtMoTa->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtNoiDung->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtPoster->text().toStdString())) {
+            QMessageBox::warning(&dialog, "Dữ Liệu Không Hợp Lệ", "Thông tin nhập vào không được chứa ký tự '|'!");
+            return;
+        }
+        dialog.accept();
+    });
     connect(btnCancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
     if (dialog.exec() == QDialog::Accepted && !edtTen->text().trimmed().isEmpty()) {
@@ -420,7 +431,17 @@ void MovieManagementWidget::editMovie() {
     btnLayout->addWidget(btnOk);
     mainDialogLayout->addLayout(btnLayout);
 
-    connect(btnOk, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(btnOk, &QPushButton::clicked, [&dialog, edtTen, edtTheLoai, edtMoTa, edtNoiDung, edtPoster]() {
+        if (!Validator::hasNoDelimiter(edtTen->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtTheLoai->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtMoTa->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtNoiDung->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtPoster->text().toStdString())) {
+            QMessageBox::warning(&dialog, "Dữ Liệu Không Hợp Lệ", "Thông tin nhập vào không được chứa ký tự '|'!");
+            return;
+        }
+        dialog.accept();
+    });
     connect(btnCancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
     if (dialog.exec() == QDialog::Accepted && !edtTen->text().trimmed().isEmpty()) {

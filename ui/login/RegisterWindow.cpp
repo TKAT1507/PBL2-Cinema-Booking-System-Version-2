@@ -1,5 +1,6 @@
 #include "RegisterWindow.h"
 #include "../common/Theme.h"
+#include "utils/Validator.h"
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
@@ -163,6 +164,11 @@ void RegisterWindow::onRegister() {
 
     if (tk.empty() || mk.empty() || sdt.empty()) {
         QMessageBox::warning(this, "Thông Báo", "Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    if (!Validator::hasNoDelimiter(tk) || !Validator::hasNoDelimiter(mk) || !Validator::hasNoDelimiter(sdt)) {
+        QMessageBox::warning(this, "Dữ Liệu Không Hợp Lệ", "Thông tin đăng ký không được chứa ký tự '|'!");
         return;
     }
 

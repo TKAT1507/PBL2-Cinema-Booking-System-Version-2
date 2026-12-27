@@ -3,6 +3,7 @@
 #include "managers/RoomManager.h"
 #include "models/Room.h"
 #include "utils/IDGenerator.h"
+#include "utils/Validator.h"
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QHBoxLayout>
@@ -143,7 +144,13 @@ void RoomManagementWidget::addRoom() {
     btnLayout->addWidget(btnOk);
     layout->addLayout(btnLayout);
 
-    connect(btnOk, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(btnOk, &QPushButton::clicked, [&dialog, edtTen]() {
+        if (!Validator::hasNoDelimiter(edtTen->text().toStdString())) {
+            QMessageBox::warning(&dialog, "Dữ Liệu Không Hợp Lệ", "Tên phòng không được chứa ký tự '|'!");
+            return;
+        }
+        dialog.accept();
+    });
     connect(btnCancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
     if (dialog.exec() == QDialog::Accepted && !edtTen->text().trimmed().isEmpty()) {
@@ -212,7 +219,13 @@ void RoomManagementWidget::editRoom() {
     btnLayout->addWidget(btnOk);
     layout->addLayout(btnLayout);
 
-    connect(btnOk, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(btnOk, &QPushButton::clicked, [&dialog, edtTen]() {
+        if (!Validator::hasNoDelimiter(edtTen->text().toStdString())) {
+            QMessageBox::warning(&dialog, "Dữ Liệu Không Hợp Lệ", "Tên phòng không được chứa ký tự '|'!");
+            return;
+        }
+        dialog.accept();
+    });
     connect(btnCancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
     if (dialog.exec() == QDialog::Accepted && !edtTen->text().trimmed().isEmpty()) {

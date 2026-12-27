@@ -88,13 +88,11 @@ DynamicArray<MovieRevenueStat> StatisticManager::getMovieRevenueStats(
     int fromKey = dateToKey(fromDate);
     int toKey = dateToKey(toDate);
 
-    // Map maSuatChieu -> maPhim for O(1) lookup
     HashTable<std::string, std::string> showtimeToMovie;
     for (int i = 0; i < showtimes.size(); ++i) {
         showtimeToMovie.put(showtimes[i].getMaSuatChieu(), showtimes[i].getMaPhim());
     }
 
-    // Initialize stats for matching movies (including inactive movies)
     DynamicArray<MovieRevenueStat> stats;
     HashTable<std::string, int> movieIndexMap;
     for (int i = 0; i < movies.size(); ++i) {
@@ -111,7 +109,6 @@ DynamicArray<MovieRevenueStat> StatisticManager::getMovieRevenueStats(
         stats.push_back(st);
     }
 
-    // Aggregate tickets (all non-CANCELLED) within date range
     for (int i = 0; i < tickets.size(); ++i) {
         if (tickets[i].getTrangThai() == "CANCELLED") continue;
 
@@ -132,7 +129,6 @@ DynamicArray<MovieRevenueStat> StatisticManager::getMovieRevenueStats(
         stats[*idxPtr].doanhThu += tickets[i].getGiaVe();
     }
 
-    // Sort descending by revenue, then by tickets sold
     for (int i = 0; i < stats.size() - 1; ++i) {
         int bestIdx = i;
         for (int j = i + 1; j < stats.size(); ++j) {

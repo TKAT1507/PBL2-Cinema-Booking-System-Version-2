@@ -6,6 +6,8 @@
 #include "models/SeatMap.h"
 #include <string>
 
+class MovieManager;
+
 class ShowtimeManager {
 private:
     DynamicArray<Showtime> showtimes;
@@ -27,7 +29,7 @@ public:
     DynamicArray<Showtime> getShowtimesByMovie(const std::string& maPhim) const;
     DynamicArray<Showtime> getShowtimesByDate(const std::string& ngayChieu) const;
     
-    bool hasTimeConflict(const std::string& maPhong, const std::string& ngayChieu, const std::string& gioChieu, int thoiLuongPhut, const std::string& excludeId = "") const;
+    bool hasTimeConflict(const std::string& maPhong, const std::string& ngayChieu, const std::string& gioChieu, int thoiLuongPhut, const std::string& excludeId = "", MovieManager* movieMgr = nullptr) const;
     
     DynamicArray<Showtime>& getAllShowtimes();
     DynamicArray<SeatMap>& getAllSeatMaps();

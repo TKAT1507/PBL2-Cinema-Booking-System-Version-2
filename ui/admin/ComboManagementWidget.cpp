@@ -2,6 +2,7 @@
 #include "../common/Theme.h"
 #include "managers/ComboManager.h"
 #include "models/Combo.h"
+#include "utils/Validator.h"
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QHBoxLayout>
@@ -153,7 +154,14 @@ void ComboManagementWidget::addCombo() {
     btnLayout->addWidget(btnOk);
     layout->addLayout(btnLayout);
 
-    connect(btnOk, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(btnOk, &QPushButton::clicked, [&dialog, edtTen, edtMoTa]() {
+        if (!Validator::hasNoDelimiter(edtTen->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtMoTa->text().toStdString())) {
+            QMessageBox::warning(&dialog, "Dữ Liệu Không Hợp Lệ", "Tên và mô tả combo không được chứa ký tự '|'!");
+            return;
+        }
+        dialog.accept();
+    });
     connect(btnCancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
     if (dialog.exec() == QDialog::Accepted && !edtTen->text().trimmed().isEmpty()) {
@@ -222,7 +230,14 @@ void ComboManagementWidget::editCombo() {
     btnLayout->addWidget(btnOk);
     layout->addLayout(btnLayout);
 
-    connect(btnOk, &QPushButton::clicked, &dialog, &QDialog::accept);
+    connect(btnOk, &QPushButton::clicked, [&dialog, edtTen, edtMoTa]() {
+        if (!Validator::hasNoDelimiter(edtTen->text().toStdString()) ||
+            !Validator::hasNoDelimiter(edtMoTa->text().toStdString())) {
+            QMessageBox::warning(&dialog, "Dữ Liệu Không Hợp Lệ", "Tên và mô tả combo không được chứa ký tự '|'!");
+            return;
+        }
+        dialog.accept();
+    });
     connect(btnCancel, &QPushButton::clicked, &dialog, &QDialog::reject);
 
     if (dialog.exec() == QDialog::Accepted && !edtTen->text().trimmed().isEmpty()) {

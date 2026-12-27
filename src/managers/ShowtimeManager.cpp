@@ -1,4 +1,5 @@
 #include "managers/ShowtimeManager.h"
+#include "managers/MovieManager.h"
 #include "utils/FileManager.h"
 #include "utils/IDGenerator.h"
 #include <string>
@@ -44,7 +45,7 @@ void ShowtimeManager::saveSeatMaps() {
     FileManager::writeLines(FileManager::getDataPath("seatmaps.txt"), lines);
 }
 
-bool ShowtimeManager::hasTimeConflict(const std::string& maPhong, const std::string& ngayChieu, const std::string& gioChieu, int thoiLuongPhut, const std::string& excludeId) const {
+bool ShowtimeManager::hasTimeConflict(const std::string& maPhong, const std::string& ngayChieu, const std::string& gioChieu, int thoiLuongPhut, const std::string& excludeId, MovieManager* movieMgr) const {
     int startNew = parseTime(gioChieu);
     int endNew = startNew + thoiLuongPhut + 15;
 
@@ -52,13 +53,18 @@ bool ShowtimeManager::hasTimeConflict(const std::string& maPhong, const std::str
         if (!showtimes[i].getTrangThai()) continue;
         if (showtimes[i].getMaPhong() == maPhong && showtimes[i].getNgayChieu() == ngayChieu) {
             if (showtimes[i].getMaSuatChieu() == excludeId) continue;
-            
-            // Assuming 150-minute block for the existing one for conflict check since we can't fetch thoiLuong easily here
-            int startOld = parseTime(showtimes[i].getGioChieu());
-            int endOld = startOld + 150; 
 
-            if ((startNew >= startOld && startNew < endOld) || (endNew > startOld && endNew <= endOld) ||
-                (startNew <= startOld && endNew >= endOld)) {
+            int existingBlock = 150;
+            if (movieMgr) {
+                Movie* oldMovie = movieMgr->findById(showtimes[i].getMaPhim());
+                if (oldMovie) {
+                    existingBlock = oldMovie->getThoiLuong() + 15;
+                }
+            }
+            int startOld = parseTime(showtimes[i].getGioChieu());
+            int endOld = startOld + existingBlock;
+
+            if (startNew < endOld && endNew > startOld) {
                 return true;
             }
         }

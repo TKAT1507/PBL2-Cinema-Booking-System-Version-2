@@ -13,6 +13,7 @@ public:
     static bool isValidTime(const std::string& time);
     static bool isValidPrice(double price);
     static bool isNotEmpty(const std::string& s);
+    static bool hasNoDelimiter(const std::string& s);
     static std::string trim(const std::string& s);
 };
 

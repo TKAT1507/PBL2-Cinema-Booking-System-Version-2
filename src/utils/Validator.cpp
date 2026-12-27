@@ -18,6 +18,12 @@ bool Validator::isNotEmpty(const std::string& s) {
     return !trim(s).empty();
 }
 
+bool Validator::hasNoDelimiter(const std::string& s) {
+    return s.find('|') == std::string::npos &&
+           s.find('\n') == std::string::npos &&
+           s.find('\r') == std::string::npos;
+}
+
 bool Validator::isValidUsername(const std::string& username) {
     if (username.length() < 4) return false;
     for (char c : username) {
@@ -27,7 +33,7 @@ bool Validator::isValidUsername(const std::string& username) {
 }
 
 bool Validator::isValidPassword(const std::string& password) {
-    return password.length() >= 6;
+    return password.length() >= 6 && hasNoDelimiter(password);
 }
 
 bool Validator::isValidPhone(const std::string& phone) {

@@ -1,5 +1,6 @@
 #include "ChangePasswordDialog.h"
 #include "Theme.h"
+#include "utils/Validator.h"
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
@@ -103,6 +104,11 @@ void ChangePasswordDialog::onChange() {
 
     if (tk.empty() || mkCu.empty() || mkMoi.empty()) {
         QMessageBox::warning(this, "Thông Báo", "Vui lòng điền đầy đủ các thông tin!");
+        return;
+    }
+
+    if (!Validator::hasNoDelimiter(mkMoi)) {
+        QMessageBox::warning(this, "Dữ Liệu Không Hợp Lệ", "Mật khẩu mới không được chứa ký tự '|'!");
         return;
     }
 

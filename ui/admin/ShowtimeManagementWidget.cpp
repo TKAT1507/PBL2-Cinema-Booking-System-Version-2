@@ -182,7 +182,7 @@ void ShowtimeManagementWidget::addShowtime() {
         int movieIdx = cbPhim->currentIndex();
         int roomIdx = cbPhong->currentIndex();
 
-        if (showtimeManager->hasTimeConflict(maPhong, ngay, gio, movies[movieIdx].getThoiLuong())) {
+        if (showtimeManager->hasTimeConflict(maPhong, ngay, gio, movies[movieIdx].getThoiLuong(), "", movieManager)) {
             QMessageBox::warning(this, "Trùng Lịch Chiếu", "Phòng chiếu đã có suất chiếu trùng khung giờ này!");
             return;
         }

@@ -1,7 +1,29 @@
-giới thiệu -> demo -> nói về code/ oop -> ăn chửi -> về
-
-
-
 1) giới thiệu: chương trình của tụi em là về hệ thống đặt vé xem phim, tụi em dùng ngôn ngữ C++ và dùng Qt6 để làm giao diện, thì đầu tiên tụi em xin phép demo chương trình trước 
 
-2)
+2)demo: 
+- chương trình tụi em có phân ra 3 quyền là ...,...,..., và khi đăng nhập với tài khoản thuộc quyền nào thì sẽ tự chuyển sang giao diện tương unwgs
+-> vào tk cus
+
+- chương trình của tụi em phục vụ cho tình huống là bán vé tại rạp, cho 2 việc là người mua tự mua hoặc người mua chỉ xem thông tin phim và người bán sẽ là người chọn ..... 
+- đối với việc người mua chỉ xem thông tin phim thì họ có thể xem thế này này này.... 
+- còn nếu muón tự mua thì có thể bấm vào đây đây đây..... ( các thao tác) 
+- sau khi tự mua vé xong thì vé sẽ vào trạng thái chờ, để thực hiện thao tác trong thực tế là trả tiền, có thể xem các vé đã mua và trạng thái vé ở đây( tab vé của tôi)
+-> vào cashier, và tiếp tục công đoạn lúc nãy thì em sẽ vào với tài khoản của cashier
+- thì sau khi nhận tiền của khách hàng thì nhân viên sẽ phải xác nhận cho khách (tab xác nhận vé) 
+- ngoài ra, như lúc nãy đó là khách hàng chỉ xem và chọn phim, thì nhân viên sẽ mua giúp, bằng việc sau ( tab bán vé tại rạp) này này kia kia ( quy trình) 
+- và nhân viên còn thêm 1 thao tác nữa đó là soát vé, thì trước khi vào phòng chiếu ..... (soát vé bằng mã) 
+-> và tụi em còn thêm 1 cái nữa là phần admin để quản lý, bao gồm những thao tác là 
+- thêm phim ( blabla) có nói về việc chỉ chuyển thành ngừng chiếu chứ không xoá đi khỏi dữ liệu 
+và tương tự là những thao tác khác
+- và cuối cùng là có thống kê doanh thu cho rạp này này kia kia
+
+(có thể gv sẽ ngắt để hỏi về OOP, hoặc nếu để mình tự trình bày thì tiếp)
+
+3) về phần code thì tụi em đã làm những thứ như sau: 
+- tụi em đã chia thành khá là nhiều file để dễ quản lý các thao tác
+- về cấu trúc dữ liệu: tụi em đã tự cài đặt 2 cấu trúc là mảng động và hash table ( với cách xử lý collision là dùng linked list) show show này kia
+- OOP
+tính đóng gói : được thể hiện xuyên suốt dự án, ví dụ như các thực thể đều các báo các thuộc tính với private, chỉ truy cập qua getter setter
+tính kế thừa: áp dụng ở lớp cơ sở là user với các thuộc tính chung và được các lớp dẫn xuất kế thừa public là customer, cashier, admin
+tính đa hình: trong user có virtual ~user và hàm getrolename 
+tính trừu tượng: trong user có phương thức thuần ao là virtual getrolename const =0 biến lớp user thành một lớp thuần ao
