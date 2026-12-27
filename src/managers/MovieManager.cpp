@@ -44,9 +44,13 @@ bool MovieManager::updateMovie(const std::string& maPhim, const Movie& updated) 
 }
 
 bool MovieManager::deleteMovie(const std::string& maPhim) {
+    return setMovieStatus(maPhim, false);
+}
+
+bool MovieManager::setMovieStatus(const std::string& maPhim, bool active) {
     for (int i = 0; i < movies.size(); ++i) {
         if (movies[i].getMaPhim() == maPhim) {
-            movies[i].setTrangThai(false);
+            movies[i].setTrangThai(active);
             save();
             return true;
         }

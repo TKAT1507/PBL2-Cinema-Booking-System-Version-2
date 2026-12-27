@@ -19,6 +19,7 @@ private:
     QPushButton* btnDelete;
 
     void loadData();
+    void updateToggleButton();
     void addMovie();
     void editMovie();
     void deleteMovie();

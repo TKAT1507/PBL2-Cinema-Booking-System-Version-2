@@ -12,9 +12,10 @@
 #include <ctime>
 
 BookingConfirmWidget::BookingConfirmWidget(const QString& maKH, TicketManager* ticketManager,
-                                           ShowtimeManager* showtimeManager, ComboManager* comboManager, QWidget *parent)
+                                           ShowtimeManager* showtimeManager, ComboManager* comboManager,
+                                           MovieManager* movieManager, QWidget *parent)
     : QWidget(parent), maKhachHang(maKH), ticketManager(ticketManager),
-      showtimeManager(showtimeManager), comboManager(comboManager),
+      showtimeManager(showtimeManager), comboManager(comboManager), movieManager(movieManager),
       currentComboTotalPrice(0.0)
 {
     QVBoxLayout *rootLayout = new QVBoxLayout(this);
@@ -104,6 +105,12 @@ void BookingConfirmWidget::setBookingData(const QString& maSuat, const QStringLi
 
     QString summary = "<div style='font-size: 13px; line-height: 1.65; color: #1E293B;'>";
     summary += "<div style='color: #64748B; font-size: 12px; font-weight: 600; margin-bottom: 6px;'>THÔNG TIN SUẤT CHIẾU</div>";
+    if (showtime && movieManager) {
+        Movie* movie = movieManager->findById(showtime->getMaPhim());
+        if (movie) {
+            summary += "• <span style='color:#64748B;'>Tên phim:</span> <b>" + QString::fromStdString(movie->getTenPhim()) + "</b><br>";
+        }
+    }
     summary += "• <span style='color:#64748B;'>Mã suất chiếu:</span> <b>" + maSuat + "</b><br>";
     if (showtime) {
         summary += "• <span style='color:#64748B;'>Phòng chiếu:</span> <b>" + QString::fromStdString(showtime->getMaPhong()) + "</b><br>";
@@ -192,6 +199,7 @@ void BookingConfirmWidget::onConfirm() {
     double comboPricePerTicket = (seatCount > 0) ? (currentComboTotalPrice / seatCount) : 0;
 
     std::string maCumVe = ticketManager->generateOrderId();
+    QStringList createdTicketIds;
 
     for (const QString& seatStr : currentSeats) {
         QStringList parts = seatStr.split(",");
@@ -206,9 +214,11 @@ void BookingConfirmWidget::onConfirm() {
                 double seatPrice = PriceCalculator::calculateTicketPrice(seatStatus, showtime->getNgayChieu(), showtime->getGioChieu());
                 double finalPrice = seatPrice + comboPricePerTicket;
 
-                ticketManager->createTicket(currentMaSuat.toStdString(), maKhachHang.toStdString(),
+                std::string maVe = ticketManager->createTicket(currentMaSuat.toStdString(), maKhachHang.toStdString(),
                                             "", r, c, finalPrice, currentComboString.toStdString(),
                                             ngayMua, maCumVe, "PENDING");
+                QString seatName = QString(QChar('A' + r)) + QString::number(c + 1);
+                createdTicketIds << QString("%1 (%2)").arg(QString::fromStdString(maVe), seatName);
             }
         }
     }
@@ -219,10 +229,10 @@ void BookingConfirmWidget::onConfirm() {
 
     QMessageBox::information(this, "Đặt Vé Thành Công",
         QString("Đơn đặt vé đã được tạo thành công!\n\n"
-                "• Mã Đơn Đặt Vé: %1\n"
+                "• Mã Vé: %1\n"
                 "• Trạng Thái: Đang chờ duyệt (PENDING)\n\n"
                 "Vui lòng chờ thu ngân xác nhận đơn để vé có hiệu lực.")
-                .arg(QString::fromStdString(maCumVe)));
+                .arg(createdTicketIds.join(", ")));
 
     emit bookingComplete();
 }

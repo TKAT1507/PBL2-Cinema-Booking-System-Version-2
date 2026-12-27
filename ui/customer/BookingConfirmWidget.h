@@ -8,13 +8,15 @@
 #include "managers/TicketManager.h"
 #include "managers/ShowtimeManager.h"
 #include "managers/ComboManager.h"
+#include "managers/MovieManager.h"
 
 class BookingConfirmWidget : public QWidget {
     Q_OBJECT
 
 public:
     explicit BookingConfirmWidget(const QString& maKH, TicketManager* ticketManager, 
-                                  ShowtimeManager* showtimeManager, ComboManager* comboManager, QWidget *parent = nullptr);
+                                  ShowtimeManager* showtimeManager, ComboManager* comboManager,
+                                  MovieManager* movieManager, QWidget *parent = nullptr);
 
     void setBookingData(const QString& maSuat, const QStringList& seats, const QStringList& combos);
 
@@ -30,6 +32,7 @@ private:
     TicketManager* ticketManager;
     ShowtimeManager* showtimeManager;
     ComboManager* comboManager;
+    MovieManager* movieManager;
 
     QString currentMaSuat;
     QStringList currentSeats;
